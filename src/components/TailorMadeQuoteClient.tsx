@@ -37,6 +37,7 @@ export default function TailorMadeQuoteClient() {
           notes: `Budget: ${budgetLkr} | Hotel: ${hotelRating} | Visa Assistance: ${
             needVisa ? "Yes" : "No"
           } | ${notes}`,
+          source: "Tailor-Made Trip Builder",
         }),
       });
       const data = await res.json();

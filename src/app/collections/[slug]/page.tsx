@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  fixedDepartureCalendar,
   getAllCollectionSlugs,
   getCollectionBySlug,
 } from "@/lib/collections";
-import { getPackagesByStyle } from "@/lib/packages";
+import { getMergedDepartures, getMergedPackages } from "@/lib/adminStore";
 import PackageCard from "@/components/PackageCard";
 import { getBreadcrumbSchema, getFaqSchema, SITE_URL } from "@/lib/seo";
 
@@ -36,7 +35,11 @@ export default async function CollectionPage({ params }: PageProps) {
   const col = getCollectionBySlug(slug);
   if (!col) notFound();
 
-  const matchingPackages = getPackagesByStyle(col.slug);
+  const [allPackages, fixedDepartureCalendar] = await Promise.all([
+    getMergedPackages(),
+    getMergedDepartures(),
+  ]);
+  const matchingPackages = allPackages.filter((p) => p.styles.includes(col.slug));
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: "Home", item: "/" },
     { name: "Outbound Tours", item: "/outbound-tours-from-sri-lanka" },

@@ -31,6 +31,10 @@ yarn-error.log*
 # env files
 .env*
 
+# local admin store & uploaded media
+/.data/
+/public/uploads/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

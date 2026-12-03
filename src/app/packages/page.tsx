@@ -1,17 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import PackageCard from "@/components/PackageCard";
-import { packages } from "@/lib/packages";
-import { destinations } from "@/lib/destinations";
+import { packages as defaultPackages, type PackageDetail } from "@/lib/packages";
+import { destinations as defaultDestinations, type DestinationHub } from "@/lib/destinations";
 import { LKR_BRACKETS, type LkrBracket } from "@/lib/siteConfig";
 
 export default function PackagesIndexPage() {
+  const [livePackages, setLivePackages] = useState<PackageDetail[]>(defaultPackages);
+  const [liveDestinations, setLiveDestinations] = useState<DestinationHub[]>(defaultDestinations);
   const [bracket, setBracket] = useState<LkrBracket["id"]>("all");
   const [destSlug, setDestSlug] = useState<string>("all");
   const [search, setSearch] = useState("");
 
-  const filtered = packages.filter((p) => {
+  useEffect(() => {
+    fetch("/api/packages", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.packages)) setLivePackages(d.packages);
+      })
+      .catch(() => {});
+
+    fetch("/api/destinations", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.destinations)) setLiveDestinations(d.destinations);
+      })
+      .catch(() => {});
+  }, []);
+
+  const filtered = livePackages.filter((p) => {
     const matchBracket = bracket === "all" || p.lkrBracket === bracket;
     const matchDest = destSlug === "all" || p.destinationSlug === destSlug;
     const q = search.trim().toLowerCase();
@@ -55,7 +73,7 @@ export default function PackagesIndexPage() {
               className="px-4 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-toucan-yellow"
             >
               <option value="all">All Destinations (10 Hubs)</option>
-              {destinations.map((d) => (
+              {liveDestinations.map((d) => (
                 <option key={d.slug} value={d.slug}>
                   {d.shortName}
                 </option>

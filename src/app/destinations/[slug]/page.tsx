@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllDestinationSlugs, getDestinationBySlug } from "@/lib/destinations";
-import { getPackagesByDestination } from "@/lib/packages";
+import { getAllDestinationSlugs } from "@/lib/destinations";
+import { getMergedDestinationBySlug, getMergedPackages } from "@/lib/adminStore";
 import { getBreadcrumbSchema, getFaqSchema, SITE_URL } from "@/lib/seo";
 import DestinationClient from "@/components/DestinationClient";
 
@@ -15,7 +15,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const dest = getDestinationBySlug(slug);
+  const dest = await getMergedDestinationBySlug(slug);
   if (!dest) {
     return { title: "Destination Not Found | Tucan Holidays" };
   }
@@ -37,12 +37,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DestinationHubPage({ params }: PageProps) {
   const { slug } = await params;
-  const dest = getDestinationBySlug(slug);
+  const [dest, allPackages] = await Promise.all([
+    getMergedDestinationBySlug(slug),
+    getMergedPackages(),
+  ]);
   if (!dest) {
     notFound();
   }
 
-  const relatedPackages = getPackagesByDestination(dest.slug);
+  const relatedPackages = allPackages.filter((p) => p.destinationSlug === dest.slug);
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: "Home", item: "/" },
     { name: "Outbound Tours", item: "/outbound-tours-from-sri-lanka" },

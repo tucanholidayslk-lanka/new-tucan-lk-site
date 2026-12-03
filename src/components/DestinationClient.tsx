@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { DestinationHub } from "@/lib/destinations";
 import type { PackageDetail } from "@/lib/packages";
@@ -13,9 +13,34 @@ interface DestinationClientProps {
   packages: PackageDetail[];
 }
 
-export default function DestinationClient({ destination, packages }: DestinationClientProps) {
+export default function DestinationClient({
+  destination: initialDestination,
+  packages: initialPackages,
+}: DestinationClientProps) {
+  const [destination, setDestination] = useState<DestinationHub>(initialDestination);
+  const [packages, setPackages] = useState<PackageDetail[]>(initialPackages);
   const [selectedBracket, setSelectedBracket] = useState<LkrBracket["id"]>("all");
   const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    fetch(`/api/destinations/${initialDestination.slug}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.destination) setDestination(d.destination);
+      })
+      .catch(() => {});
+
+    fetch("/api/packages", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.packages)) {
+          setPackages(
+            d.packages.filter((p: PackageDetail) => p.destinationSlug === initialDestination.slug)
+          );
+        }
+      })
+      .catch(() => {});
+  }, [initialDestination.slug]);
 
   const filteredPackages =
     selectedBracket === "all"

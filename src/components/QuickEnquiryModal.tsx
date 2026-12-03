@@ -48,6 +48,7 @@ export default function QuickEnquiryModal({
           travelMonth,
           pax,
           notes,
+          source: "Quick Quote Modal",
         }),
       });
       const data = await res.json();

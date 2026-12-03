@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { destinations } from "@/lib/destinations";
-import { fixedDepartureCalendar } from "@/lib/collections";
-import { packages } from "@/lib/packages";
+import {
+  getMergedDepartures,
+  getMergedDestinations,
+  getMergedPackages,
+} from "@/lib/adminStore";
 import PackageCard from "@/components/PackageCard";
 import { SITE_URL } from "@/lib/siteConfig";
 
@@ -15,7 +17,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function OutboundToursHubPage() {
+export default async function OutboundToursHubPage() {
+  const [destinations, fixedDepartureCalendar, packages] = await Promise.all([
+    getMergedDestinations(),
+    getMergedDepartures(),
+    getMergedPackages(),
+  ]);
   const tiers = [
     {
       key: "short-haul",

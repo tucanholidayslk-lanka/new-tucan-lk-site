@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllPackageSlugs, getPackageBySlug } from "@/lib/packages";
+import { getAllPackageSlugs } from "@/lib/packages";
+import { getMergedPackageBySlug } from "@/lib/adminStore";
 import { getBreadcrumbSchema, getFaqSchema, getTouristTripSchema, SITE_URL } from "@/lib/seo";
 import PackageDetailClient from "@/components/PackageDetailClient";
+
+export const dynamicParams = true;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -14,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const pkg = getPackageBySlug(slug);
+  const pkg = await getMergedPackageBySlug(slug);
   if (!pkg) {
     return { title: "Package Not Found | Tucan Holidays" };
   }
@@ -38,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PackagePage({ params }: PageProps) {
   const { slug } = await params;
-  const pkg = getPackageBySlug(slug);
+  const pkg = await getMergedPackageBySlug(slug);
   if (!pkg) {
     notFound();
   }

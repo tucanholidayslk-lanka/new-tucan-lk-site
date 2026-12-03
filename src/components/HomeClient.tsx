@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import TrustBar from "@/components/TrustBar";
 import PackageCard from "@/components/PackageCard";
 import QuickEnquiryModal from "@/components/QuickEnquiryModal";
-import { destinations, type DestinationTier } from "@/lib/destinations";
-import { packages } from "@/lib/packages";
+import { destinations as defaultDestinations, type DestinationHub, type DestinationTier } from "@/lib/destinations";
+import { packages as defaultPackages, type PackageDetail } from "@/lib/packages";
 import { collections } from "@/lib/collections";
 import { guides } from "@/lib/guides";
 import { LKR_BRACKETS, type LkrBracket } from "@/lib/siteConfig";
@@ -20,13 +20,31 @@ const TIER_TABS: { id: "all" | DestinationTier; label: string }[] = [
 ];
 
 export default function HomeClient() {
+  const [livePackages, setLivePackages] = useState<PackageDetail[]>(defaultPackages);
+  const [liveDestinations, setLiveDestinations] = useState<DestinationHub[]>(defaultDestinations);
   const [selectedBracket, setSelectedBracket] = useState<LkrBracket["id"]>("all");
   const [selectedTier, setSelectedTier] = useState<"all" | DestinationTier>("all");
   const [searchText, setSearchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalDest, setModalDest] = useState("Thailand");
 
-  const filteredPackages = packages.filter((pkg) => {
+  useEffect(() => {
+    fetch("/api/packages", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.packages)) setLivePackages(d.packages);
+      })
+      .catch(() => {});
+
+    fetch("/api/destinations", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.destinations)) setLiveDestinations(d.destinations);
+      })
+      .catch(() => {});
+  }, []);
+
+  const filteredPackages = livePackages.filter((pkg) => {
     const matchesBracket = selectedBracket === "all" || pkg.lkrBracket === selectedBracket;
     const q = searchText.trim().toLowerCase();
     const matchesQuery =
@@ -39,8 +57,8 @@ export default function HomeClient() {
 
   const filteredDestinations =
     selectedTier === "all"
-      ? destinations
-      : destinations.filter((d) => d.tier === selectedTier);
+      ? liveDestinations
+      : liveDestinations.filter((d) => d.tier === selectedTier);
 
   return (
     <>
@@ -211,7 +229,7 @@ export default function HomeClient() {
               href="/packages"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-toucan-charcoal hover:bg-toucan-charcoal/90 text-white font-extrabold text-sm transition-colors"
             >
-              <span>Explore All {packages.length} Outbound Packages</span>
+              <span>Explore All {livePackages.length} Outbound Packages</span>
               <span>→</span>
             </Link>
           </div>
