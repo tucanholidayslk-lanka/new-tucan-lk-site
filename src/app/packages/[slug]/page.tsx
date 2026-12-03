@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getAllPackageSlugs, getPackageBySlug } from "@/lib/packages";
+import { getBreadcrumbSchema, getFaqSchema, getTouristTripSchema, SITE_URL } from "@/lib/seo";
+import PackageDetailClient from "@/components/PackageDetailClient";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return getAllPackageSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const pkg = getPackageBySlug(slug);
+  if (!pkg) {
+    return { title: "Package Not Found | Tucan Holidays" };
+  }
+
+  const title = `${pkg.name} | From ${pkg.startingPriceLkr} | Tucan Holidays Sri Lanka`;
+  return {
+    title,
+    description: pkg.overview,
+    keywords: pkg.targetKeywords,
+    alternates: {
+      canonical: `${SITE_URL}/packages/${pkg.slug}`,
+    },
+    openGraph: {
+      title,
+      description: pkg.tagline,
+      url: `${SITE_URL}/packages/${pkg.slug}`,
+      images: [{ url: pkg.heroImage, width: 1200, height: 630, alt: pkg.name }],
+    },
+  };
+}
+
+export default async function PackagePage({ params }: PageProps) {
+  const { slug } = await params;
+  const pkg = getPackageBySlug(slug);
+  if (!pkg) {
+    notFound();
+  }
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", item: "/" },
+    { name: "Packages", item: "/packages" },
+    { name: pkg.destinationName, item: `/destinations/${pkg.destinationSlug}` },
+    { name: pkg.name, item: `/packages/${pkg.slug}` },
+  ]);
+  const tripSchema = getTouristTripSchema(pkg);
+  const faqSchema = getFaqSchema(pkg.faqs);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(tripSchema) }}
+      />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      <PackageDetailClient pkg={pkg} />
+    </>
+  );
+}
