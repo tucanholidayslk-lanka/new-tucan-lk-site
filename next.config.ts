@@ -17,17 +17,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/api/:path*",
+        source: "/:path*",
         headers: [
           {
             key: "X-Robots-Tag",
-            value: "noindex, nofollow",
+            value: "noindex, nofollow, noarchive, nosnippet, noimageindex",
           },
-        ],
-      },
-      {
-        source: "/:path*",
-        headers: [
           {
             key: "X-Content-Type-Options",
             value: "nosniff",
