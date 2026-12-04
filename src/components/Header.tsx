@@ -48,7 +48,7 @@ export default function Header() {
               className="text-white font-bold hover:text-toucan-yellow transition-colors flex items-center gap-1.5 text-xs"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
-              <span>WhatsApp Colombo Desk</span>
+              <span>WhatsApp: {CONTACT_INFO.colomboWhatsappDisplay}</span>
             </a>
             <div className="hidden sm:flex items-center gap-2.5 border-l border-white/20 pl-3">
               <a

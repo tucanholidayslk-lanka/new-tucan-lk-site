@@ -159,7 +159,7 @@ export default function QuickEnquiryModal({
                     required
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
-                    placeholder="+94 77 123 4567"
+                    placeholder="071 885 8822"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-toucan-yellow"
                   />
                 </div>

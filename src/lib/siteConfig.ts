@@ -4,9 +4,9 @@ export const BRAND_TAGLINE = "Sri Lanka & UK Outbound Travel Specialists";
 
 export const CONTACT_INFO = {
   colomboAddress: "Level 4, Galle Road Regional Desk, Colombo 03, Sri Lanka",
-  colomboPhoneDisplay: "+94 11 234 5678",
-  colomboWhatsappNumber: "94771234567",
-  colomboWhatsappDisplay: "+94 77 123 4567",
+  colomboPhoneDisplay: "+94 71 885 8822",
+  colomboWhatsappNumber: "94718858822",
+  colomboWhatsappDisplay: "071 885 8822",
   londonAddress: "London Client Management HQ, United Kingdom",
   email: "colombo@tucanholidays.lk",
   ukEmail: "enquiries@tucanholidays.uk",

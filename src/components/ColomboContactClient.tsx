@@ -68,7 +68,14 @@ export default function ColomboContactClient() {
               <strong className="text-toucan-charcoal block text-xs uppercase tracking-wider">
                 WhatsApp Priority Desk
               </strong>
-              {CONTACT_INFO.colomboWhatsappDisplay}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-emerald-700 hover:underline"
+              >
+                {CONTACT_INFO.colomboWhatsappDisplay} ({CONTACT_INFO.colomboPhoneDisplay})
+              </a>
             </p>
             <p>
               <strong className="text-toucan-charcoal block text-xs uppercase tracking-wider">
@@ -151,7 +158,7 @@ export default function ColomboContactClient() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+94 77 123 4567"
+                  placeholder="071 885 8822"
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-toucan-yellow"
                 />
               </div>
