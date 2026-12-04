@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { compressImageForUpload, safeParseJsonResponse } from "@/lib/compressImageClient";
 
 interface ImageUploadFieldProps {
   label: string;
@@ -26,19 +27,20 @@ export default function ImageUploadField({
     setUploading(true);
     setError(null);
     try {
+      const optimized = await compressImageForUpload(file, 1600, 0.82);
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", optimized);
       formData.append("category", category);
 
       const res = await fetch("/api/upload", {
         method: "POST",
         body: formData,
       });
-      const data = await res.json();
+      const data = await safeParseJsonResponse(res);
       if (!res.ok) {
-        throw new Error(data.error || "Upload failed.");
+        throw new Error(String(data.error || "Upload failed."));
       }
-      onChange(data.url);
+      onChange(String(data.url || ""));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed.");
     } finally {
@@ -46,6 +48,8 @@ export default function ImageUploadField({
       if (fileRef.current) fileRef.current.value = "";
     }
   };
+
+  const isInlineBase64 = value.startsWith("data:image/");
 
   return (
     <div className="space-y-2">
@@ -59,7 +63,7 @@ export default function ImageUploadField({
           disabled={uploading}
           className="px-3 py-1.5 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-extrabold text-xs cursor-pointer disabled:opacity-50"
         >
-          {uploading ? "Uploading..." : "⬆ Upload Image File"}
+          {uploading ? "Optimizing & Uploading..." : "⬆ Upload Image File"}
         </button>
         <input
           ref={fileRef}
@@ -84,11 +88,21 @@ export default function ImageUploadField({
         <div className="flex-1 flex flex-col justify-center gap-1.5">
           <input
             type="text"
-            value={value}
+            value={isInlineBase64 ? "[Uploaded Optimized WebP Image]" : value}
+            readOnly={isInlineBase64}
             onChange={(e) => onChange(e.target.value)}
             placeholder="Paste image URL or click 'Upload Image File'..."
             className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-toucan-yellow"
           />
+          {isInlineBase64 && (
+            <button
+              type="button"
+              onClick={() => onChange("")}
+              className="text-[11px] font-bold text-gray-500 hover:text-red-600 self-start cursor-pointer"
+            >
+              Clear uploaded image &amp; paste URL instead
+            </button>
+          )}
           {error && <p className="text-xs font-bold text-red-600">{error}</p>}
         </div>
       </div>

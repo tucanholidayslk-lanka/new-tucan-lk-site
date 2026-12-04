@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { DestinationHub } from "@/lib/destinations";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import { safeParseJsonResponse } from "@/lib/compressImageClient";
 
 export default function DestinationEditorClient({ slug }: { slug: string }) {
   const [dest, setDest] = useState<DestinationHub | null>(null);
@@ -59,16 +60,16 @@ export default function DestinationEditorClient({ slug }: { slug: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(dest),
       });
-      const data = await res.json();
+      const data = await safeParseJsonResponse(res);
       if (!res.ok) {
-        setError(data.error || "Failed to save destination.");
+        setError(String(data.error || "Failed to save destination."));
       } else {
-        setDest(data.destination);
+        setDest((data.destination as DestinationHub) || dest);
         setHasOverride(true);
         setNotice("Destination images & details updated live!");
       }
-    } catch {
-      setError("Network error while saving.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error while saving.");
     } finally {
       setSaving(false);
     }

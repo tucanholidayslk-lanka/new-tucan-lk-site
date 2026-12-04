@@ -8,6 +8,7 @@ import { destinations } from "@/lib/destinations";
 import { collections } from "@/lib/collections";
 import { LKR_BRACKETS, type LkrBracket } from "@/lib/siteConfig";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import { safeParseJsonResponse } from "@/lib/compressImageClient";
 
 export default function PackageEditorClient({ slug }: { slug: string }) {
   const router = useRouter();
@@ -69,16 +70,16 @@ export default function PackageEditorClient({ slug }: { slug: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(pkg),
       });
-      const data = await res.json();
+      const data = await safeParseJsonResponse(res);
       if (!res.ok) {
-        setError(data.error || "Failed to save changes.");
+        setError(String(data.error || "Failed to save changes."));
       } else {
-        setPkg(data.package);
+        setPkg((data.package as PackageDetail) || pkg);
         setHasOverride(true);
         setSavedNotice("Saved! Public package page updated immediately.");
       }
-    } catch {
-      setError("Network error while saving.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error while saving.");
     } finally {
       setSaving(false);
     }

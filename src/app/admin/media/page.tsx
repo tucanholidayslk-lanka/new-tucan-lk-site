@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import type { MediaItem } from "@/lib/adminStore";
+import { compressImageForUpload, safeParseJsonResponse } from "@/lib/compressImageClient";
 
 export default function AdminMediaLibraryPage() {
   const [media, setMedia] = useState<MediaItem[]>([]);
@@ -31,19 +32,20 @@ export default function AdminMediaLibraryPage() {
     try {
       const uploadedItems: MediaItem[] = [];
       for (const file of Array.from(files)) {
+        const optimized = await compressImageForUpload(file, 1600, 0.82);
         const formData = new FormData();
-        formData.append("file", file);
+        formData.append("file", optimized);
         formData.append("category", category);
 
         const res = await fetch("/api/upload", {
           method: "POST",
           body: formData,
         });
-        const data = await res.json();
+        const data = await safeParseJsonResponse(res);
         if (!res.ok) {
-          throw new Error(data.error || `Failed uploading ${file.name}`);
+          throw new Error(String(data.error || `Failed uploading ${file.name}`));
         }
-        if (data.mediaItem) uploadedItems.push(data.mediaItem);
+        if (data.mediaItem) uploadedItems.push(data.mediaItem as MediaItem);
       }
       setMedia((prev) => [...uploadedItems, ...prev]);
     } catch (err) {
