@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import TourismHero from "@/components/TourismHero";
 import TrustBar from "@/components/TrustBar";
 import PackageCard from "@/components/PackageCard";
 import QuickEnquiryModal from "@/components/QuickEnquiryModal";
@@ -63,125 +64,17 @@ export default function HomeClient() {
   return (
     <>
       <main className="min-h-screen bg-toucan-cream">
-        {/* Hero Section */}
-        <section className="relative bg-toucan-charcoal text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1600&auto=format&fit=crop"
-              alt="Tucan Holidays Outbound Escapes from Colombo"
-              className="w-full h-full object-cover object-center opacity-35"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-toucan-charcoal via-toucan-charcoal/90 to-toucan-charcoal/70" />
-          </div>
-
-          <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-toucan-yellow">
-                <span>🇱🇰 Colombo Operations</span>
-                <span className="text-white/40">•</span>
-                <span>🇬🇧 London HQ Global Contracts</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.1]">
-                Outbound Holidays from{" "}
-                <span className="text-toucan-yellow">Colombo (CMB)</span> — Built in Transparent LKR
-              </h1>
-
-              <p className="text-sm sm:text-lg text-gray-200 max-w-2xl leading-relaxed">
-                From 3.5-hour Thailand &amp; Malaysia family escapes to Visa-on-Arrival Maldives &amp; Bali honeymoons and London-backed Europe tours—with dedicated Sri Lankan passport visa assistance.
-              </p>
-
-              {/* Quick Search & Budget Pills */}
-              <div className="bg-white rounded-2xl p-3 sm:p-4 shadow-2xl text-toucan-charcoal space-y-3">
-                <div className="flex flex-col sm:flex-row gap-2.5">
-                  <input
-                    type="text"
-                    value={searchText}
-                    onChange={(e) => setSearchText(e.target.value)}
-                    placeholder="Search Bangkok, Malaysia, Dubai, Maldives, Baku, Dambadiva..."
-                    className="flex-1 px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-toucan-yellow"
-                  />
-                  <a
-                    href="#lkr-packages"
-                    className="px-6 py-3 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-sm text-center transition-colors whitespace-nowrap"
-                  >
-                    Find LKR Deals →
-                  </a>
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="font-bold text-gray-500 mr-1">Popular:</span>
-                  {[
-                    { label: "Thailand from LKR 239k", href: "/destinations/thailand-tours-from-sri-lanka" },
-                    { label: "Malaysia from LKR 185k", href: "/destinations/malaysia-tours-from-sri-lanka" },
-                    { label: "Maldives from LKR 139k", href: "/destinations/maldives-holidays-from-sri-lanka" },
-                    { label: "Dubai + Visa LKR 295k", href: "/destinations/dubai-uae-tours-from-sri-lanka" },
-                    { label: "Baku e-Visa LKR 365k", href: "/destinations/azerbaijan-turkey-tours-from-sri-lanka" },
-                  ].map((pill) => (
-                    <Link
-                      key={pill.href}
-                      href={pill.href}
-                      className="px-2.5 py-1 rounded-lg bg-toucan-cream hover:bg-toucan-yellow/25 font-bold text-toucan-charcoal transition-colors"
-                    >
-                      {pill.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Dual-Jurisdiction Advantage Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 space-y-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-toucan-yellow">
-                    Tucan Holidays Advantage
-                  </span>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-                    2026 / 2027 Open
-                  </span>
-                </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">
-                  Why Book Outbound from Sri Lanka with Tucan?
-                </h2>
-                <ul className="space-y-3 text-xs sm:text-sm text-gray-200">
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-toucan-yellow font-black">✓</span>
-                    <span>
-                      <strong className="text-white">London &amp; Colombo Dual Expertise:</strong> Global hotel &amp; resort buying power paired with local Colombo support.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-toucan-yellow font-black">✓</span>
-                    <span>
-                      <strong className="text-white">Zero Visa Guesswork:</strong> End-to-end UAE, Singapore, Vietnam, Azerbaijan &amp; VFS Schengen/UK visa preparation.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-toucan-yellow font-black">✓</span>
-                    <span>
-                      <strong className="text-white">The 5 Cs Standard:</strong> Every itinerary curated for Culture, Cuisine, Community, Content &amp; Customisation.
-                    </span>
-                  </li>
-                </ul>
-                <div className="grid grid-cols-2 gap-3 pt-1">
-                  <Link
-                    href="/tailor-made-quote"
-                    className="py-3 px-4 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-xs text-center transition-colors"
-                  >
-                    Build Custom Trip
-                  </Link>
-                  <Link
-                    href="/visa-assistance-sri-lanka"
-                    className="py-3 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs text-center border border-white/20 transition-colors"
-                  >
-                    Visa Guide (LK)
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <TourismHero
+          destinations={liveDestinations}
+          searchText={searchText}
+          onSearchTextChange={setSearchText}
+          selectedBracket={selectedBracket}
+          onBracketChange={setSelectedBracket}
+          onOpenQuickQuote={(destName) => {
+            setModalDest(destName);
+            setModalOpen(true);
+          }}
+        />
 
         <TrustBar />
 
