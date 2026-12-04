@@ -21,8 +21,19 @@ export default function AdminEnquiriesPage() {
   const [selected, setSelected] = useState<EnquiryRecord | null>(null);
   const [notesDraft, setNotesDraft] = useState("");
   const [saving, setSaving] = useState(false);
+  const [resendActive, setResendActive] = useState(false);
+  const [emailReplyBody, setEmailReplyBody] = useState("");
+  const [sendingEmail, setSendingEmail] = useState(false);
+  const [emailStatusMsg, setEmailStatusMsg] = useState<string | null>(null);
 
   useEffect(() => {
+    fetch("/api/email", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) setResendActive(Boolean(d.configured));
+      })
+      .catch(() => {});
+
     fetch("/api/enquiries", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
@@ -143,14 +154,25 @@ export default function AdminEnquiriesPage() {
             Review quote requests, update booking pipeline status, record agent notes, and message leads on WhatsApp.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleExportCsv}
-          disabled={filtered.length === 0}
-          className="px-4 py-2.5 rounded-xl bg-toucan-charcoal hover:bg-black text-white font-bold text-xs cursor-pointer disabled:opacity-40"
-        >
-          ⬇ Export CSV ({filtered.length})
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span
+            className={`px-3 py-2 rounded-xl text-xs font-extrabold border ${
+              resendActive
+                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                : "bg-amber-50 text-amber-800 border-amber-200"
+            }`}
+          >
+            {resendActive ? "📧 Resend Connected" : "⚠️ Set RESEND_API_KEY"}
+          </span>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={filtered.length === 0}
+            className="px-4 py-2.5 rounded-xl bg-toucan-charcoal hover:bg-black text-white font-bold text-xs cursor-pointer disabled:opacity-40"
+          >
+            ⬇ Export CSV ({filtered.length})
+          </button>
+        </div>
       </div>
 
       {/* Filters */}
@@ -305,6 +327,60 @@ export default function AdminEnquiriesPage() {
                 >
                   💬 Reply to {selected.name} on WhatsApp
                 </a>
+              )}
+
+              {selected.email && (
+                <div className="space-y-2 p-4 rounded-2xl bg-gray-50 border border-gray-200">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-toucan-charcoal">
+                    📧 Send Email Quote via Resend ({selected.email})
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={emailReplyBody}
+                    onChange={(e) => setEmailReplyBody(e.target.value)}
+                    placeholder={`Write your LKR quote or follow-up message for ${selected.name}...`}
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-toucan-yellow"
+                  />
+                  {emailStatusMsg && (
+                    <p className="text-xs font-bold text-emerald-700">{emailStatusMsg}</p>
+                  )}
+                  <button
+                    type="button"
+                    disabled={sendingEmail || !emailReplyBody.trim()}
+                    onClick={async () => {
+                      setSendingEmail(true);
+                      setEmailStatusMsg(null);
+                      try {
+                        const res = await fetch("/api/email", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            to: selected.email,
+                            customerName: selected.name,
+                            referenceId: selected.referenceId,
+                            subject: `Tucan Holidays Quote (${selected.referenceId}) — ${selected.destination}`,
+                            message: emailReplyBody,
+                          }),
+                        });
+                        const data = await res.json();
+                        if (!res.ok) {
+                          setEmailStatusMsg(`Error: ${data.error || "Failed to send"}`);
+                        } else {
+                          setEmailStatusMsg("✓ Email sent via Resend!");
+                          setEmailReplyBody("");
+                          if (selected.status === "new") {
+                            handleUpdate(selected.id, { status: "quoted" });
+                          }
+                        }
+                      } finally {
+                        setSendingEmail(false);
+                      }
+                    }}
+                    className="w-full py-2 px-4 rounded-xl bg-toucan-charcoal hover:bg-black text-white font-bold text-xs cursor-pointer disabled:opacity-40"
+                  >
+                    {sendingEmail ? "Sending Email..." : "Send Branded Email Reply →"}
+                  </button>
+                </div>
               )}
 
               <div>

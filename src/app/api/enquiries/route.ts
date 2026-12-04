@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { readAdminStore, writeAdminStore, type EnquiryRecord } from "@/lib/adminStore";
+import { sendEnquiryNotifications } from "@/lib/sendEnquiryEmail";
 
 export const dynamic = "force-dynamic";
 
@@ -41,12 +42,35 @@ export async function POST(request: Request) {
     const store = await readAdminStore();
     store.enquiries = [newEnquiry, ...store.enquiries];
     await writeAdminStore(store);
+
+    let emailSent = false;
+    try {
+      const emailRes = await sendEnquiryNotifications({
+        referenceId,
+        name: newEnquiry.name,
+        email: newEnquiry.email,
+        phone: newEnquiry.phone,
+        destination: newEnquiry.destination,
+        travelMonth: newEnquiry.travelMonth,
+        pax: newEnquiry.pax,
+        notes: newEnquiry.notes,
+        source: newEnquiry.source,
+      });
+      emailSent = Boolean(emailRes.adminEmailId);
+      if (emailRes.error) {
+        console.warn("Resend enquiry notification warning:", emailRes.error);
+      }
+    } catch (emailErr) {
+      console.warn("Resend enquiry notification failed:", emailErr);
+    }
+
     revalidatePath("/admin");
     revalidatePath("/admin/enquiries");
 
     return NextResponse.json({
       ok: true,
       referenceId,
+      emailSent,
       enquiry: newEnquiry,
       message: `Enquiry received for ${newEnquiry.destination}. Reference: ${referenceId}`,
     });
