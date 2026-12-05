@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllGuideSlugs, getGuideBySlug } from "@/lib/guides";
 import { getPackageBySlug, type PackageDetail } from "@/lib/packages";
 import PackageCard from "@/components/PackageCard";
+import PageHero from "@/components/PageHero";
 import { getArticleSchema, getBreadcrumbSchema, getFaqSchema, SITE_URL } from "@/lib/seo";
 
 interface PageProps {
@@ -67,37 +67,18 @@ export default async function GuideDetailPage({ params }: PageProps) {
         />
       )}
 
-      <section className="relative bg-toucan-charcoal text-white py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={guide.heroImage}
-            alt={guide.title}
-            className="w-full h-full object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-toucan-charcoal via-toucan-charcoal/90 to-toucan-charcoal/70" />
-        </div>
-        <div className="relative z-10 max-w-4xl mx-auto space-y-3">
-          <nav className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-white">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/guides" className="hover:text-white">
-              Guides
-            </Link>
-            <span>/</span>
-            <span className="text-toucan-yellow font-semibold">{guide.category}</span>
-          </nav>
-          <span className="inline-block text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-toucan-yellow text-toucan-charcoal">
-            {guide.category} • {guide.readTime}
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-black leading-tight">{guide.title}</h1>
-          <p className="text-xs sm:text-sm text-gray-300">
-            By {guide.author} • Updated {guide.updatedAt}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={guide.heroImage}
+        eyebrow={`${guide.category} • ${guide.readTime}`}
+        title={guide.title}
+        subtitle={`By ${guide.author} • Updated ${guide.updatedAt}`}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Guides", href: "/guides" },
+          { label: guide.category },
+        ]}
+        primaryCta={{ label: "Plan This Trip in LKR →", href: "/tailor-made-quote" }}
+      />
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         <div className="bg-white rounded-3xl border border-gray-200 p-7 sm:p-10 shadow-sm space-y-8">

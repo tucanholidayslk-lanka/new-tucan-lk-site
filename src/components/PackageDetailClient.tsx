@@ -31,67 +31,63 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-toucan-charcoal text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 overflow-hidden flex items-center">
+      {/* Clean, Immersive Holiday Package Hero */}
+      <section className="relative h-[400px] sm:h-[460px] lg:h-[500px] bg-toucan-charcoal text-white overflow-hidden flex flex-col justify-end">
         <div className="absolute inset-0 z-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={pkg.heroImage}
             alt={pkg.name}
-            className="w-full h-full object-cover object-center scale-105"
+            className="w-full h-full object-cover object-center animate-hero-zoom"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-toucan-charcoal/95 via-toucan-charcoal/70 to-black/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-toucan-charcoal via-transparent to-transparent opacity-85" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full">
-          <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-2 text-xs text-gray-300">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 space-y-3">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-white/80 drop-shadow">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <span>/</span>
-            <Link href="/packages" className="hover:text-white transition-colors">
-              Packages
-            </Link>
-            <span>/</span>
+            <span className="text-white/50">/</span>
             <Link href={`/destinations/${pkg.destinationSlug}`} className="hover:text-white transition-colors">
               {pkg.destinationName}
             </Link>
-            <span>/</span>
+            <span className="text-white/50">/</span>
             <span className="text-toucan-yellow font-semibold truncate max-w-xs sm:max-w-md">
               {pkg.name}
             </span>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-toucan-yellow/20 border border-toucan-yellow text-toucan-yellow">
-              {pkg.duration}
-            </span>
-            <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-white/10 text-white">
-              {pkg.hotelCategory}
-            </span>
-            <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
-              {pkg.visaBadge}
-            </span>
-          </div>
+          <p className="text-xs sm:text-sm font-semibold tracking-wide text-toucan-yellow drop-shadow">
+            {pkg.duration} • {pkg.hotelCategory} • {pkg.visaBadge}
+          </p>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white max-w-4xl leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-4xl leading-[1.08] drop-shadow-md">
             {pkg.name}
           </h1>
 
-          <p className="mt-2.5 text-sm sm:text-base text-gray-200 max-w-3xl leading-snug">
+          <p className="text-sm sm:text-lg text-white/90 max-w-2xl leading-snug drop-shadow">
             {pkg.tagline}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2.5 text-xs font-semibold text-gray-200">
-            <span className="bg-black/30 px-3 py-1 rounded-full border border-white/15">
-              ✈️ {pkg.cmbFlightSummary}
-            </span>
-            <span className="bg-black/30 px-3 py-1 rounded-full border border-white/15">
-              💳 Deposit {pkg.depositLkr}
-            </span>
-            <span className="bg-black/30 px-3 py-1 rounded-full border border-white/15">
-              ★ {pkg.rating.toFixed(1)}/5 ({pkg.reviewsCount} Reviews)
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              className="px-6 py-3 rounded-full bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-extrabold text-xs sm:text-sm transition-colors shadow-lg cursor-pointer"
+            >
+              Book from {pkg.startingPriceLkr} →
+            </button>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-xs border border-white/25 text-white font-bold text-xs sm:text-sm transition-colors"
+            >
+              Ask on WhatsApp
+            </a>
+            <span className="hidden md:inline text-xs font-semibold text-white/85 pl-1 drop-shadow">
+              Deposit {pkg.depositLkr} • ★ {pkg.rating.toFixed(1)}/5
             </span>
           </div>
         </div>

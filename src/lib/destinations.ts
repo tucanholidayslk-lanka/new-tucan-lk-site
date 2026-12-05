@@ -64,8 +64,7 @@ export const destinations: DestinationHub[] = [
     ],
     tier: "short-haul",
     tierLabel: "Short-Haul Budget & Shopping",
-    heroImage:
-      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1600&auto=format&fit=crop",
+    heroImage: "/images/hero/thailand.webp",
     flightTimeFromCmb: "3 hrs 35 mins (Direct CMB → BKK)",
     airlinesFromCmb: ["SriLankan Airlines", "Thai Airways", "Thai AirAsia"],
     bestTimeToVisit: "November to April (Cool & Dry) • Year-round shopping",
@@ -234,8 +233,7 @@ export const destinations: DestinationHub[] = [
     ],
     tier: "short-haul",
     tierLabel: "Short-Haul Budget & Shopping",
-    heroImage:
-      "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1600&auto=format&fit=crop",
+    heroImage: "/images/hero/singapore.webp",
     flightTimeFromCmb: "3 hrs 55 mins (Direct CMB → SIN)",
     airlinesFromCmb: ["Singapore Airlines", "SriLankan Airlines"],
     bestTimeToVisit: "February to October (Great Singapore Sale June–Aug)",
@@ -319,8 +317,7 @@ export const destinations: DestinationHub[] = [
     ],
     tier: "visa-easy-luxury",
     tierLabel: "Visa-Easy & Quick Luxury",
-    heroImage:
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600&auto=format&fit=crop",
+    heroImage: "/images/hero/dubai.webp",
     flightTimeFromCmb: "4 hrs 30 mins (Direct CMB → DXB)",
     airlinesFromCmb: ["Emirates", "FlyDubai", "SriLankan Airlines", "Air Arabia"],
     bestTimeToVisit: "October to April (Dubai Shopping Festival Dec–Jan)",
@@ -404,8 +401,7 @@ export const destinations: DestinationHub[] = [
     ],
     tier: "visa-easy-luxury",
     tierLabel: "Visa-Easy & Quick Luxury",
-    heroImage:
-      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1600&auto=format&fit=crop",
+    heroImage: "/images/hero/maldives.webp",
     flightTimeFromCmb: "1 hr 15 mins (Direct CMB → MLE)",
     airlinesFromCmb: ["SriLankan Airlines", "FitsAir", "Emirates"],
     bestTimeToVisit: "November to April (Peak Turquoise Skies) • Great weekend deals May–Oct",
@@ -574,8 +570,7 @@ export const destinations: DestinationHub[] = [
     ],
     tier: "visa-easy-luxury",
     tierLabel: "Visa-Easy & Quick Luxury",
-    heroImage:
-      "https://images.unsplash.com/photo-1573790387438-4da905039392?q=80&w=1600&auto=format&fit=crop",
+    heroImage: "/images/hero/bali.webp",
     flightTimeFromCmb: "6 hrs 30 mins – 8 hrs (via KUL / SIN)",
     airlinesFromCmb: ["Malaysia Airlines", "Singapore Airlines", "Batik Air", "AirAsia"],
     bestTimeToVisit: "April to October (Dry Sunny Season)",

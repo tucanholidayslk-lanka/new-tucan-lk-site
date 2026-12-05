@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import VisaAssistantClient from "@/components/VisaAssistantClient";
+import PageHero from "@/components/PageHero";
 import { getFaqSchema, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -43,19 +44,15 @@ export default function VisaAssistancePage() {
         />
       )}
 
-      <section className="bg-toucan-charcoal text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <span className="inline-block text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-toucan-yellow text-toucan-charcoal">
-            Colombo Visa &amp; Documentation Desk
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black max-w-4xl">
-            Sri Lankan Passport Visa Assistance &amp; Entry Guide
-          </h1>
-          <p className="text-sm sm:text-lg text-gray-200 max-w-3xl leading-relaxed">
-            Clear requirements, LKR fee transparency, processing timelines, and document checklists for UAE, Singapore, Schengen Europe, UK, Vietnam, Malaysia, Azerbaijan &amp; VoA islands.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/hero/dubai.webp"
+        eyebrow="Stress-Free Travel • Sri Lankan Passport Visa Desk"
+        title="Travel the World Without Visa Worry"
+        subtitle="From instant Visa-on-Arrival islands to 3-day Dubai, Singapore & Vietnam e-Visas and complete Schengen/UK dossiers."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Visa Info" }]}
+        primaryCta={{ label: "Plan Visa + Holiday →", href: "/tailor-made-quote" }}
+        secondaryCta={{ label: "Explore Packages", href: "/packages" }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         <VisaAssistantClient />

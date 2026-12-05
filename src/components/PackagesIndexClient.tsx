@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import PackageCard from "@/components/PackageCard";
+import PageHero from "@/components/PageHero";
 import type { PackageDetail } from "@/lib/packages";
 import type { DestinationHub } from "@/lib/destinations";
 import { LKR_BRACKETS, type LkrBracket } from "@/lib/siteConfig";
@@ -33,19 +34,14 @@ export default function PackagesIndexClient({
 
   return (
     <main className="min-h-screen bg-toucan-cream">
-      <section className="bg-toucan-charcoal text-white py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-3">
-          <span className="text-xs font-black uppercase tracking-wider text-toucan-yellow">
-            Transparent All-In LKR Departures
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-black">
-            All Outbound Holiday Packages from Colombo (CMB)
-          </h1>
-          <p className="text-sm sm:text-base text-gray-200 max-w-2xl">
-            Filter by LKR budget bracket, destination, or travel style—every package includes return flights, vetted stays, and Sri Lankan visa support.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/hero/thailand.webp"
+        eyebrow="Handcrafted Holiday Deals • Flights, Hotels & Visa Support"
+        title="Find Your Perfect Getaway from Colombo"
+        subtitle="Filter all-inclusive LKR holiday packages by destination or budget—and lock in your seats with a low deposit."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Packages" }]}
+        primaryCta={{ label: "Tailor-Made Trip Quote →", href: "/tailor-made-quote" }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div className="bg-white p-5 rounded-3xl border border-gray-200 shadow-xs space-y-4">

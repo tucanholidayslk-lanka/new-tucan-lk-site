@@ -6,6 +6,7 @@ import {
   getMergedPackages,
 } from "@/lib/adminStore";
 import PackageCard from "@/components/PackageCard";
+import PageHero from "@/components/PageHero";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
@@ -50,27 +51,15 @@ export default async function OutboundToursHubPage() {
 
   return (
     <main className="min-h-screen bg-toucan-cream">
-      {/* Hero */}
-      <section className="bg-toucan-charcoal text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <nav className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-white">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-toucan-yellow font-semibold">Outbound Tours from Sri Lanka</span>
-          </nav>
-          <span className="inline-block text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-toucan-yellow text-toucan-charcoal">
-            Colombo (CMB) Pillar Hub
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight max-w-4xl">
-            Outbound Tour Packages from Sri Lanka (2026 / 2027)
-          </h1>
-          <p className="text-sm sm:text-lg text-gray-200 max-w-3xl leading-relaxed">
-            Explore every international destination departing Bandaranaike International Airport (CMB)—with all-inclusive LKR prices, Sri Lankan tour managers, and full visa assistance.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/hero/maldives.webp"
+        eyebrow="Departing Colombo (CMB) • 2026 / 2027 Escapes"
+        title="Where Will Your Next Holiday Take You?"
+        subtitle="From 75-minute island lagoons and family theme parks to Eurasian snow mountains—all-inclusive in transparent LKR."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Outbound Holidays" }]}
+        primaryCta={{ label: "Browse All Packages →", href: "/packages" }}
+        secondaryCta={{ label: "Plan a Custom Trip", href: "/tailor-made-quote" }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
         {/* 4 Destination Tiers */}

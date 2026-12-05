@@ -27,60 +27,57 @@ export default function DestinationClient({
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-toucan-charcoal text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      {/* Clean, Unobstructed Scenic Destination Hero */}
+      <section className="relative h-[420px] sm:h-[480px] lg:h-[520px] bg-toucan-charcoal text-white overflow-hidden flex flex-col justify-end">
         <div className="absolute inset-0 z-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={destination.heroImage}
             alt={destination.title}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-center animate-hero-zoom"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-toucan-charcoal/95 via-toucan-charcoal/75 to-black/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto space-y-5">
-          <nav className="flex items-center gap-2 text-xs text-gray-300">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 space-y-3">
+          <nav className="flex items-center gap-2 text-xs text-white/80 drop-shadow">
             <Link href="/" className="hover:text-white">
               Home
             </Link>
-            <span>/</span>
+            <span className="text-white/50">/</span>
             <Link href="/outbound-tours-from-sri-lanka" className="hover:text-white">
-              Outbound Tours
+              Destinations
             </Link>
-            <span>/</span>
+            <span className="text-white/50">/</span>
             <span className="text-toucan-yellow font-semibold">{destination.shortName}</span>
           </nav>
 
-          <div className="flex flex-wrap gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-toucan-yellow text-toucan-charcoal">
-              {destination.tierLabel}
-            </span>
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white">
-              ✈️ {destination.flightTimeFromCmb}
-            </span>
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
-              🛂 {destination.visaBadge}
-            </span>
-          </div>
+          <p className="text-xs sm:text-sm font-semibold tracking-wide text-toucan-yellow drop-shadow">
+            {destination.flightTimeFromCmb} • {destination.visaBadge}
+          </p>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight max-w-4xl leading-tight">
-            {destination.title}
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight max-w-3xl leading-[1.08] text-white drop-shadow-md">
+            {destination.shortName} Holidays from Colombo
           </h1>
-          <p className="text-sm sm:text-lg text-gray-200 max-w-3xl">{destination.tagline}</p>
+          <p className="text-sm sm:text-lg text-white/90 max-w-2xl drop-shadow">
+            {destination.tagline}
+          </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="px-6 py-3.5 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-sm transition-colors cursor-pointer"
+              className="px-6 py-3 rounded-full bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-extrabold text-xs sm:text-sm transition-colors shadow-lg cursor-pointer"
             >
-              Get {destination.shortName} LKR Quote →
+              Book {destination.shortName} Holiday →
             </button>
-            <div className="text-xs sm:text-sm text-gray-200">
-              Packages from{" "}
-              <strong className="text-toucan-yellow text-lg">{destination.startingPriceLkr}</strong> pp
-            </div>
+            <span className="text-xs sm:text-sm text-white/90 drop-shadow">
+              All-in packages from{" "}
+              <strong className="text-toucan-yellow text-base sm:text-lg">
+                {destination.startingPriceLkr}
+              </strong>{" "}
+              pp
+            </span>
           </div>
         </div>
       </section>

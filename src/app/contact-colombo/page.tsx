@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ColomboContactClient from "@/components/ColomboContactClient";
-import { SITE_URL } from "@/lib/siteConfig";
+import PageHero from "@/components/PageHero";
+import { buildWhatsappUrl, CONTACT_INFO, SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Contact Tucan Holidays Colombo | WhatsApp & Visa Consultation Desk",
@@ -12,19 +13,25 @@ export const metadata: Metadata = {
 };
 
 export default function ContactColomboPage() {
+  const whatsappHref = buildWhatsappUrl(
+    "Hi Tucan Holidays Colombo! I'd like help planning my next holiday."
+  );
+
   return (
     <main className="min-h-screen bg-toucan-cream">
-      <section className="bg-toucan-charcoal text-white py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-3">
-          <span className="text-xs font-black uppercase tracking-wider text-toucan-yellow">
-            Colombo 03 • Dual London HQ Backing
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black">Contact Tucan Holidays Colombo</h1>
-          <p className="text-sm sm:text-lg text-gray-200 max-w-2xl">
-            Speak directly with our Sri Lanka outbound advisors on WhatsApp, book an in-person visit, or arrange a video consultation with our London &amp; Colombo teams.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/hero/singapore.webp"
+        eyebrow={`Colombo 03 Concierge • WhatsApp ${CONTACT_INFO.colomboWhatsappDisplay}`}
+        title="Ready to Plan Your Next Escape?"
+        subtitle="Chat with our Colombo travel specialists on WhatsApp, book an in-person visit, or request an all-in LKR holiday quote."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Colombo" }]}
+        primaryCta={{
+          label: `Chat on WhatsApp (${CONTACT_INFO.colomboWhatsappDisplay})`,
+          href: whatsappHref,
+          external: true,
+        }}
+        secondaryCta={{ label: "Browse Holiday Packages", href: "/packages" }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <ColomboContactClient />

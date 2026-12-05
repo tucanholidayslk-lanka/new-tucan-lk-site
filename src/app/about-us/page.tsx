@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -14,19 +15,15 @@ export const metadata: Metadata = {
 export default function AboutUsPage() {
   return (
     <main className="min-h-screen bg-toucan-cream">
-      <section className="bg-toucan-charcoal text-white py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto space-y-4">
-          <span className="text-xs font-black uppercase tracking-wider text-toucan-yellow">
-            Dual-Jurisdiction Travel Experts
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight">
-            Bridging Short-Haul Value &amp; Handcrafted Global Luxury
-          </h1>
-          <p className="text-sm sm:text-lg text-gray-200 leading-relaxed max-w-3xl">
-            Tucan Holidays operates seamlessly across London, United Kingdom and Colombo, Sri Lanka—bringing UK-grade service standards, direct global resort contracts, and transparent LKR outbound packages to Sri Lankan travellers.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/hero/maldives.webp"
+        eyebrow="London HQ & Colombo Operations • Tucan Holidays"
+        title="Crafting Extraordinary Holidays Since Day One"
+        subtitle="Combining global resort buying power in London with warm, personal Colombo concierge care and transparent LKR pricing."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Tucan" }]}
+        primaryCta={{ label: "Explore Holiday Deals →", href: "/packages" }}
+        secondaryCta={{ label: "Plan a Custom Trip", href: "/tailor-made-quote" }}
+      />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getCollectionBySlug } from "@/lib/collections";
 import { getMergedDepartures, getMergedPackages } from "@/lib/adminStore";
 import PackageCard from "@/components/PackageCard";
+import PageHero from "@/components/PageHero";
 import { getBreadcrumbSchema, getFaqSchema, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -55,24 +56,19 @@ export default async function CollectionPage({ params }: PageProps) {
         />
       )}
 
-      <section className="relative bg-toucan-charcoal text-white py-14 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={col.heroImage}
-            alt={col.title}
-            className="w-full h-full object-cover opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-toucan-charcoal via-toucan-charcoal/90 to-toucan-charcoal/70" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto space-y-4">
-          <span className="inline-block text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-toucan-yellow text-toucan-charcoal">
-            {col.badge}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black max-w-4xl">{col.title}</h1>
-          <p className="text-sm sm:text-lg text-gray-200 max-w-3xl">{col.tagline}</p>
-        </div>
-      </section>
+      <PageHero
+        image={col.heroImage}
+        eyebrow={`${col.badge} • Departing Colombo (CMB)`}
+        title={col.title}
+        subtitle={col.tagline}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Outbound Holidays", href: "/outbound-tours-from-sri-lanka" },
+          { label: col.badge },
+        ]}
+        primaryCta={{ label: "Plan This Holiday →", href: "/tailor-made-quote" }}
+        secondaryCta={{ label: "Browse All Packages", href: "/packages" }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         <div className="bg-white rounded-3xl border border-gray-200 p-7 sm:p-9 space-y-6">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import { guides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/siteConfig";
 
@@ -15,19 +16,14 @@ export const metadata: Metadata = {
 export default function GuidesIndexPage() {
   return (
     <main className="min-h-screen bg-toucan-cream">
-      <section className="bg-toucan-charcoal text-white py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-3">
-          <span className="text-xs font-black uppercase tracking-wider text-toucan-yellow">
-            Tucan Holidays Resource Hub
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black">
-            Sri Lanka Outbound Travel &amp; Visa Guides
-          </h1>
-          <p className="text-sm sm:text-lg text-gray-200 max-w-2xl">
-            Honest LKR budget breakdowns, passport visa rules, and family comparisons written specifically for Colombo (CMB) departures.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="/images/hero/bali.webp"
+        eyebrow="Holiday Inspiration & Smart Planning"
+        title="Inspiring Ideas for Your Next Trip Abroad"
+        subtitle="Visa-free island picks, LKR budget comparisons, honeymoon favourites, and school-holiday planning guides from Colombo."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Travel Guides" }]}
+        primaryCta={{ label: "Explore Holiday Packages →", href: "/packages" }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
