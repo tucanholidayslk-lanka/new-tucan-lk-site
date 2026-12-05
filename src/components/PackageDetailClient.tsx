@@ -40,33 +40,36 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
             alt={pkg.name}
             className="w-full h-full object-cover object-center animate-hero-zoom"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/15" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 space-y-3">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-white/80 drop-shadow">
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <span className="text-white/50">/</span>
-            <Link href={`/destinations/${pkg.destinationSlug}`} className="hover:text-white transition-colors">
-              {pkg.destinationName}
-            </Link>
-            <span className="text-white/50">/</span>
-            <span className="text-toucan-yellow font-semibold truncate max-w-xs sm:max-w-md">
-              {pkg.name}
+          <div className="flex flex-wrap items-center gap-2">
+            <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-medium text-white shadow-sm">
+              <Link href="/" className="hover:text-toucan-yellow transition-colors">
+                Home
+              </Link>
+              <span className="text-white/50">/</span>
+              <Link href={`/destinations/${pkg.destinationSlug}`} className="hover:text-toucan-yellow transition-colors">
+                {pkg.destinationName}
+              </Link>
+              <span className="text-white/50">/</span>
+              <span className="text-toucan-yellow font-bold truncate max-w-xs sm:max-w-md">
+                {pkg.name}
+              </span>
+            </nav>
+
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-toucan-charcoal/85 backdrop-blur-md border border-toucan-yellow/50 text-xs font-bold tracking-wide text-toucan-yellow shadow-sm">
+              {pkg.duration} • {pkg.hotelCategory} • {pkg.visaBadge}
             </span>
-          </nav>
+          </div>
 
-          <p className="text-xs sm:text-sm font-semibold tracking-wide text-toucan-yellow drop-shadow">
-            {pkg.duration} • {pkg.hotelCategory} • {pkg.visaBadge}
-          </p>
-
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-4xl leading-[1.08] drop-shadow-md">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-4xl leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
             {pkg.name}
           </h1>
 
-          <p className="text-sm sm:text-lg text-white/90 max-w-2xl leading-snug drop-shadow">
+          <p className="text-sm sm:text-lg text-white/95 max-w-2xl leading-snug font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
             {pkg.tagline}
           </p>
 
@@ -82,11 +85,11 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-xs border border-white/25 text-white font-bold text-xs sm:text-sm transition-colors"
+              className="px-5 py-3 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/30 text-white font-bold text-xs sm:text-sm transition-colors shadow-md"
             >
               Ask on WhatsApp
             </a>
-            <span className="hidden md:inline text-xs font-semibold text-white/85 pl-1 drop-shadow">
+            <span className="hidden md:inline-flex items-center px-3.5 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
               Deposit {pkg.depositLkr} • ★ {pkg.rating.toFixed(1)}/5
             </span>
           </div>

@@ -153,8 +153,9 @@ export default function TourismHero({
                 isActive ? "animate-hero-zoom" : ""
               }`}
             />
-            {/* Minimal, subtle gradient only at bottom for crisp text legibility while keeping top 65% crystal clear */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" />
+            {/* Directional Left + Bottom Contrast Scrim while keeping right scenery crystal clear */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" />
           </div>
         );
       })}
@@ -162,15 +163,15 @@ export default function TourismHero({
       {/* Minimal Foreground Content Anchored Cleanly at Bottom */}
       <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 space-y-6">
         <div className="max-w-2xl space-y-3">
-          <p className="text-xs sm:text-sm font-semibold tracking-wide text-white/90 drop-shadow">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-toucan-charcoal/85 backdrop-blur-md border border-toucan-yellow/50 text-xs font-bold tracking-wide text-toucan-yellow shadow-sm">
             {slide.eyebrow}
-          </p>
+          </span>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.08] text-white drop-shadow-md">
+          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.08] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
             {slide.headline}
           </h1>
 
-          <p className="text-sm sm:text-lg text-white/90 leading-relaxed drop-shadow max-w-xl">
+          <p className="text-sm sm:text-lg text-white/95 leading-relaxed font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] max-w-xl">
             {slide.subline}
           </p>
 
@@ -186,7 +187,7 @@ export default function TourismHero({
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     active
                       ? "bg-white text-toucan-charcoal shadow-sm"
-                      : "bg-black/35 hover:bg-black/55 text-white/90 backdrop-blur-xs border border-white/20"
+                      : "bg-black/55 hover:bg-black/75 text-white backdrop-blur-md border border-white/25"
                   }`}
                 >
                   {s.shortLabel}
@@ -196,7 +197,7 @@ export default function TourismHero({
 
             <Link
               href={slide.packageHref}
-              className="ml-2 text-xs sm:text-sm font-bold text-toucan-yellow hover:underline drop-shadow"
+              className="px-3.5 py-1.5 rounded-full bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal text-xs font-extrabold shadow-md transition-colors"
             >
               Explore {slide.shortLabel} ({slide.priceFrom}) →
             </Link>

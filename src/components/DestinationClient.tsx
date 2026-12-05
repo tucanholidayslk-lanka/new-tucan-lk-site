@@ -36,34 +36,37 @@ export default function DestinationClient({
             alt={destination.title}
             className="w-full h-full object-cover object-center animate-hero-zoom"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/15" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 space-y-3">
-          <nav className="flex items-center gap-2 text-xs text-white/80 drop-shadow">
-            <Link href="/" className="hover:text-white">
-              Home
-            </Link>
-            <span className="text-white/50">/</span>
-            <Link href="/outbound-tours-from-sri-lanka" className="hover:text-white">
-              Destinations
-            </Link>
-            <span className="text-white/50">/</span>
-            <span className="text-toucan-yellow font-semibold">{destination.shortName}</span>
-          </nav>
+          <div className="flex flex-wrap items-center gap-2">
+            <nav className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-medium text-white shadow-sm">
+              <Link href="/" className="hover:text-toucan-yellow transition-colors">
+                Home
+              </Link>
+              <span className="text-white/50">/</span>
+              <Link href="/outbound-tours-from-sri-lanka" className="hover:text-toucan-yellow transition-colors">
+                Destinations
+              </Link>
+              <span className="text-white/50">/</span>
+              <span className="text-toucan-yellow font-bold">{destination.shortName}</span>
+            </nav>
 
-          <p className="text-xs sm:text-sm font-semibold tracking-wide text-toucan-yellow drop-shadow">
-            {destination.flightTimeFromCmb} • {destination.visaBadge}
-          </p>
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-toucan-charcoal/85 backdrop-blur-md border border-toucan-yellow/50 text-xs font-bold tracking-wide text-toucan-yellow shadow-sm">
+              ✈️ {destination.flightTimeFromCmb} • {destination.visaBadge}
+            </span>
+          </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight max-w-3xl leading-[1.08] text-white drop-shadow-md">
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight max-w-3xl leading-[1.08] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
             {destination.shortName} Holidays from Colombo
           </h1>
-          <p className="text-sm sm:text-lg text-white/90 max-w-2xl drop-shadow">
+          <p className="text-sm sm:text-lg text-white/95 max-w-2xl font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
             {destination.tagline}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
               onClick={() => setModalOpen(true)}
@@ -71,9 +74,9 @@ export default function DestinationClient({
             >
               Book {destination.shortName} Holiday →
             </button>
-            <span className="text-xs sm:text-sm text-white/90 drop-shadow">
-              All-in packages from{" "}
-              <strong className="text-toucan-yellow text-base sm:text-lg">
+            <span className="px-4 py-2.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs sm:text-sm text-white font-semibold shadow-sm">
+              Packages from{" "}
+              <strong className="text-toucan-yellow font-black">
                 {destination.startingPriceLkr}
               </strong>{" "}
               pp
