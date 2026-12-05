@@ -79,31 +79,30 @@ export const corePackages: PackageDetail[] = [
     styles: ["fixed-departure-group-tours", "family-and-kids-holidays", "tailor-made-private-holidays"],
     isFeatured: true,
     isNewYearSpecial: true,
-    heroImage:
-      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1600&auto=format&fit=crop",
+    heroImage: "/images/packages/bangkok-pattaya/gallery-1.webp",
     galleryImages: [
       {
-        url: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?q=80&w=1200&auto=format&fit=crop",
+        url: "/images/packages/bangkok-pattaya/gallery-1.webp",
         caption: "Wat Arun & Chao Phraya River Sunset Cruise in Bangkok",
         location: "Bangkok, Thailand",
       },
       {
-        url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
+        url: "/images/packages/bangkok-pattaya/gallery-2.webp",
         caption: "Speedboat excursion to Coral Island (Koh Larn) turquoise sands",
         location: "Pattaya Coast",
       },
       {
-        url: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?q=80&w=1200&auto=format&fit=crop",
+        url: "/images/packages/bangkok-pattaya/gallery-3.webp",
         caption: "Steps from Platinum Fashion Mall, MBK & Pratunam Wholesale Market",
         location: "Pratunam, Bangkok",
       },
       {
-        url: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1200&auto=format&fit=crop",
+        url: "/images/packages/bangkok-pattaya/gallery-4.webp",
         caption: "Safari World & Marine Park family wildlife shows",
         location: "Min Buri, Bangkok",
       },
       {
-        url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
+        url: "/images/packages/bangkok-pattaya/gallery-5.webp",
         caption: "Nong Nooch Tropical Botanical Garden & Thai Cultural Village",
         location: "Pattaya",
       },

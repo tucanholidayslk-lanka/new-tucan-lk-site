@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import type { PackageDetail } from "@/lib/packages";
 import QuickEnquiryModal from "@/components/QuickEnquiryModal";
@@ -20,20 +20,10 @@ function formatDayBadge(dayValue: number | string) {
   };
 }
 
-export default function PackageDetailClient({ pkg: initialPkg }: PackageDetailClientProps) {
-  const [pkg, setPkg] = useState<PackageDetail>(initialPkg);
+export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
   const [modalOpen, setModalOpen] = useState(false);
-  const [openDay, setOpenDay] = useState<number | string>(initialPkg.itinerary[0]?.day ?? "all");
+  const [openDay, setOpenDay] = useState<number | string>(pkg.itinerary[0]?.day ?? "all");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  useEffect(() => {
-    fetch(`/api/packages/${initialPkg.slug}`, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.package) setPkg(d.package);
-      })
-      .catch(() => {});
-  }, [initialPkg.slug]);
 
   const whatsappHref = buildWhatsappUrl(
     `Hi Tucan Holidays Colombo! I'm interested in "${pkg.name}" (from ${pkg.startingPriceLkr}). Please share available CMB departure dates.`

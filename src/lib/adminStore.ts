@@ -156,12 +156,23 @@ export async function getMergedPackages(): Promise<PackageDetail[]> {
     .map((base) => {
       const ov = store.packageOverrides[base.slug];
       if (!ov) return base;
+      const nextGallery =
+        ov.galleryImages && ov.galleryImages.length > 0 ? ov.galleryImages : base.galleryImages;
+      const heroChangedExplicitly = Boolean(ov.heroImage && ov.heroImage !== base.heroImage);
+      const gallery0Changed = Boolean(
+        nextGallery[0]?.url && nextGallery[0].url !== base.galleryImages[0]?.url
+      );
+      const resolvedHero = heroChangedExplicitly
+        ? ov.heroImage!
+        : gallery0Changed
+          ? nextGallery[0].url
+          : ov.heroImage || base.heroImage;
+
       return {
         ...base,
         ...ov,
-        heroImage: ov.heroImage || base.heroImage,
-        galleryImages:
-          ov.galleryImages && ov.galleryImages.length > 0 ? ov.galleryImages : base.galleryImages,
+        heroImage: resolvedHero,
+        galleryImages: nextGallery,
         fiveCs: ov.fiveCs ? { ...base.fiveCs, ...ov.fiveCs } : base.fiveCs,
         itinerary: ov.itinerary && ov.itinerary.length > 0 ? ov.itinerary : base.itinerary,
         inclusions: ov.inclusions && ov.inclusions.length > 0 ? ov.inclusions : base.inclusions,

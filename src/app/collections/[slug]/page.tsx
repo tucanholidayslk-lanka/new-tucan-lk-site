@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  getAllCollectionSlugs,
-  getCollectionBySlug,
-} from "@/lib/collections";
+import { getCollectionBySlug } from "@/lib/collections";
 import { getMergedDepartures, getMergedPackages } from "@/lib/adminStore";
 import PackageCard from "@/components/PackageCard";
 import { getBreadcrumbSchema, getFaqSchema, SITE_URL } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  return getAllCollectionSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

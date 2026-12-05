@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllPackageSlugs } from "@/lib/packages";
 import { getMergedPackageBySlug } from "@/lib/adminStore";
 import { getBreadcrumbSchema, getFaqSchema, getTouristTripSchema, SITE_URL } from "@/lib/seo";
 import PackageDetailClient from "@/components/PackageDetailClient";
 
-export const dynamicParams = true;
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  return getAllPackageSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

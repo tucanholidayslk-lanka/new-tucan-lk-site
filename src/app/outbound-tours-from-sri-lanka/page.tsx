@@ -8,6 +8,8 @@ import {
 import PackageCard from "@/components/PackageCard";
 import { SITE_URL } from "@/lib/siteConfig";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Outbound Tours from Sri Lanka | All International Departures from CMB | Tucan Holidays",
   description:

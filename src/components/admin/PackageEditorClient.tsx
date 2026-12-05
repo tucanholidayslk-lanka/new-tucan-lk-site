@@ -398,7 +398,7 @@ export default function PackageEditorClient({ slug }: { slug: string }) {
         </div>
 
         <ImageUploadField
-          label="Primary Hero Banner Photo"
+          label="Primary Hero Banner & Destination Card Thumbnail"
           value={pkg.heroImage}
           onChange={(url) => updateField("heroImage", url)}
           category="package"
@@ -407,22 +407,31 @@ export default function PackageEditorClient({ slug }: { slug: string }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
           {pkg.galleryImages.map((img, idx) => (
             <div key={idx} className="p-4 rounded-2xl bg-gray-50 border border-gray-200 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-extrabold text-toucan-charcoal">
                   Gallery Photo #{idx + 1} {idx === 0 ? "(Featured Large Tile)" : ""}
                 </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    updateField(
-                      "galleryImages",
-                      pkg.galleryImages.filter((_, i) => i !== idx)
-                    )
-                  }
-                  className="text-xs font-bold text-red-600 hover:underline cursor-pointer"
-                >
-                  Remove
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => updateField("heroImage", img.url)}
+                    className="text-[11px] font-bold text-toucan-green hover:underline cursor-pointer"
+                  >
+                    Use as Card Thumbnail
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateField(
+                        "galleryImages",
+                        pkg.galleryImages.filter((_, i) => i !== idx)
+                      )
+                    }
+                    className="text-xs font-bold text-red-600 hover:underline cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </div>
               </div>
               <ImageUploadField
                 label="Image"

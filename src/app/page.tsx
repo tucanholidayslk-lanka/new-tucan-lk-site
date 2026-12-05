@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import HomeClient from "@/components/HomeClient";
+import { getMergedDestinations, getMergedPackages } from "@/lib/adminStore";
 import { getFaqSchema, getOrganizationSchema, getWebsiteSchema } from "@/lib/seo";
 import { SITE_URL } from "@/lib/siteConfig";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Tucan Holidays Sri Lanka | Outbound Tour Packages from Colombo (CMB)",
@@ -30,7 +33,11 @@ const homeFaqs = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [initialPackages, initialDestinations] = await Promise.all([
+    getMergedPackages(),
+    getMergedDestinations(),
+  ]);
   const orgSchema = getOrganizationSchema();
   const websiteSchema = getWebsiteSchema();
   const faqSchema = getFaqSchema(homeFaqs);
@@ -51,7 +58,10 @@ export default function HomePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
-      <HomeClient />
+      <HomeClient
+        initialPackages={initialPackages}
+        initialDestinations={initialDestinations}
+      />
     </>
   );
 }

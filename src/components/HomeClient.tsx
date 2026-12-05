@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import TourismHero from "@/components/TourismHero";
 import TrustBar from "@/components/TrustBar";
@@ -20,30 +20,22 @@ const TIER_TABS: { id: "all" | DestinationTier; label: string }[] = [
   { id: "long-haul-trending", label: "Trending & Europe/UK" },
 ];
 
-export default function HomeClient() {
-  const [livePackages, setLivePackages] = useState<PackageDetail[]>(defaultPackages);
-  const [liveDestinations, setLiveDestinations] = useState<DestinationHub[]>(defaultDestinations);
+interface HomeClientProps {
+  initialPackages?: PackageDetail[];
+  initialDestinations?: DestinationHub[];
+}
+
+export default function HomeClient({
+  initialPackages = defaultPackages,
+  initialDestinations = defaultDestinations,
+}: HomeClientProps) {
+  const [livePackages] = useState<PackageDetail[]>(initialPackages);
+  const [liveDestinations] = useState<DestinationHub[]>(initialDestinations);
   const [selectedBracket, setSelectedBracket] = useState<LkrBracket["id"]>("all");
   const [selectedTier, setSelectedTier] = useState<"all" | DestinationTier>("all");
   const [searchText, setSearchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalDest, setModalDest] = useState("Thailand");
-
-  useEffect(() => {
-    fetch("/api/packages", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (Array.isArray(d?.packages)) setLivePackages(d.packages);
-      })
-      .catch(() => {});
-
-    fetch("/api/destinations", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (Array.isArray(d?.destinations)) setLiveDestinations(d.destinations);
-      })
-      .catch(() => {});
-  }, []);
 
   const filteredPackages = livePackages.filter((pkg) => {
     const matchesBracket = selectedBracket === "all" || pkg.lkrBracket === selectedBracket;
