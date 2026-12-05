@@ -39,10 +39,8 @@ const HERO_SLIDES: HeroSlide[] = [
     priceFrom: "LKR 139,000",
     href: "/destinations/maldives-holidays-from-sri-lanka",
     packageHref: "/packages/maldives-4-day-all-inclusive-honeymoon",
-    image:
-      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=85&w=2000&auto=format&fit=crop",
-    thumbImage:
-      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=500&auto=format&fit=crop",
+    image: "/images/hero/maldives.webp",
+    thumbImage: "/images/hero/maldives.webp",
   },
   {
     id: "thailand",
@@ -59,70 +57,62 @@ const HERO_SLIDES: HeroSlide[] = [
     priceFrom: "LKR 239,000",
     href: "/destinations/thailand-tours-from-sri-lanka",
     packageHref: "/packages/bangkok-pattaya-5-day-shopping-escape",
-    image:
-      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=85&w=2000&auto=format&fit=crop",
-    thumbImage:
-      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=500&auto=format&fit=crop",
+    image: "/images/hero/thailand.webp",
+    thumbImage: "/images/hero/thailand.webp",
   },
   {
     id: "bali",
     destSlug: "bali-indonesia-tours-from-sri-lanka",
     destination: "Bali, Indonesia",
-    countryTag: "Rainforest Villas & Cliffs",
-    weatherBadge: "🌺 Lush Ubud & Sunset Beaches",
+    countryTag: "Temples, Villas & Cliffs",
+    weatherBadge: "🌺 Sacred Lakes & Ubud Villas",
     flightBadge: "🏝️ Nusa Penida & Private Villas",
     visaBadge: "🛂 Easy Visa on Arrival",
-    headlineTop: "Unwind in Private",
-    headlineAccent: "Jungle Infinity Pools",
+    headlineTop: "Discover Sacred",
+    headlineAccent: "Bali Temples & Pool Villas",
     subline:
-      "Floating flower breakfasts in misty Ubud valleys, dramatic Nusa Penida ocean cliffs, and golden beach club sunsets crafted for couples & friends.",
+      "Misty lakeside pagodas, floating flower breakfasts in Ubud valleys, dramatic Nusa Penida cliffs, and golden Indian Ocean sunsets.",
     priceFrom: "LKR 289,000",
     href: "/destinations/bali-indonesia-tours-from-sri-lanka",
     packageHref: "/packages/bali-ubud-and-beach-6-day-romantic-escape",
-    image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=85&w=2000&auto=format&fit=crop",
-    thumbImage:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=500&auto=format&fit=crop",
+    image: "/images/hero/bali.webp",
+    thumbImage: "/images/hero/bali.webp",
   },
   {
     id: "dubai",
     destSlug: "dubai-uae-tours-from-sri-lanka",
     destination: "Dubai & UAE",
     countryTag: "Desert & Skyline Glamour",
-    weatherBadge: "🌅 Golden Dunes & Marina Lights",
+    weatherBadge: "🌅 Fountain Cruises & Skylines",
     flightBadge: "✈️ 4 hrs 30m Direct from CMB",
     visaBadge: "🛂 30-Day UAE Visa Included",
     headlineTop: "Dazzle Under",
     headlineAccent: "Arabian Skies & Skylines",
     subline:
-      "Race across red desert dunes at sunset, dine aboard a luxury Dubai Marina yacht, and gaze from the top of Burj Khalifa—with your UAE visa handled.",
+      "Glide across Dubai Fountain waters below Burj Khalifa, race red desert dunes at sunset, and dine aboard a Marina yacht—with your UAE visa handled.",
     priceFrom: "LKR 295,000",
     href: "/destinations/dubai-uae-tours-from-sri-lanka",
     packageHref: "/packages/dubai-5-day-desert-and-city-luxury",
-    image:
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=85&w=2000&auto=format&fit=crop",
-    thumbImage:
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=500&auto=format&fit=crop",
+    image: "/images/hero/dubai.webp",
+    thumbImage: "/images/hero/dubai.webp",
   },
   {
     id: "singapore-malaysia",
     destSlug: "singapore-tours-from-sri-lanka",
     destination: "Singapore & Malaysia",
     countryTag: "Twin-Centre Wonder",
-    weatherBadge: "🎢 Theme Parks & Cool Highlands",
+    weatherBadge: "🎢 Marina Bay & Cool Highlands",
     flightBadge: "✈️ 3 hrs 45m Direct from CMB",
     visaBadge: "👨‍👩‍👧‍👦 Ultimate Family Holiday",
     headlineTop: "Make Magical",
     headlineAccent: "Family Holiday Memories",
     subline:
-      "From Universal Studios Sentosa and glowing Gardens by the Bay Supertrees to cool misty cable-car rides in Genting Highlands.",
+      "From Marina Bay Sands, Merlion Park, and Universal Studios Sentosa to cool misty cable-car rides in Genting Highlands.",
     priceFrom: "LKR 185,000",
     href: "/destinations/singapore-tours-from-sri-lanka",
     packageHref: "/packages/singapore-malaysia-7-day-twin-centre",
-    image:
-      "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=85&w=2000&auto=format&fit=crop",
-    thumbImage:
-      "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=500&auto=format&fit=crop",
+    image: "/images/hero/singapore.webp",
+    thumbImage: "/images/hero/singapore.webp",
   },
 ];
 
@@ -162,8 +152,6 @@ export default function TourismHero({
     if (!liveMatch) return s;
     return {
       ...s,
-      image: liveMatch.heroImage || s.image,
-      thumbImage: liveMatch.heroImage || s.thumbImage,
       priceFrom: liveMatch.startingPriceLkr || s.priceFrom,
     };
   });
@@ -212,8 +200,8 @@ export default function TourismHero({
               }`}
             />
             {/* Light, Crystal-Clear Cinematic Gradients so Turquoise Water & Sunsets Shine Through */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/15" />
-            <div className="absolute inset-0 bg-gradient-to-t from-toucan-charcoal/95 via-black/15 to-black/25" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-toucan-charcoal/85 via-transparent to-black/15" />
           </div>
         );
       })}
