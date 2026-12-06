@@ -92,6 +92,12 @@ export default function VisaAssistantClient() {
                   </div>
                 </div>
 
+                {item.policyAlert2026 && (
+                  <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 font-semibold leading-snug">
+                    ⚠️ {item.policyAlert2026}
+                  </div>
+                )}
+
                 <div>
                   <h3 className="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2">
                     Documents Required (Sri Lankan Passport)

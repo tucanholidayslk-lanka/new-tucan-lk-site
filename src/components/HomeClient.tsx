@@ -232,47 +232,48 @@ export default function HomeClient({
           </div>
         </section>
 
-        {/* Visa Assistance Spotlight */}
+        {/* Visa & BIA Transit-Trap Checker Spotlight */}
         <section className="bg-toucan-charcoal text-white py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <span className="text-xs font-black uppercase tracking-wider text-toucan-yellow">
-                Sri Lankan Passport Visa Desk
+              <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-toucan-yellow">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Interactive 2026 Tool • Sri Lankan Passport Desk</span>
               </span>
               <h2 className="text-2xl sm:text-4xl font-black leading-tight">
-                Visa Anxiety Solved — From Free VoA to VFS Schengen &amp; UK Dossiers
+                Live Sri Lankan Passport &amp; BIA Transit-Visa Trap Checker
               </h2>
               <p className="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
-                Whether you&apos;re flying to the Maldives (free 30-day VoA), requesting a 30-day Dubai e-Visa, applying for Singapore Form 14A, or preparing a Schengen/UK visitor file in Colombo—our specialists verify every document.
+                Don&apos;t rely on outdated &ldquo;visa-free&rdquo; lists—for example, Thailand removed Sri Lanka from its 30-day visa-free list on September 15, 2026, and budget self-transfer layovers in KL, Bangkok, Hong Kong, or London routinely get travellers denied boarding at BIA. Test your destination, dates, and transit hubs in seconds.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
-                  href="/visa-assistance-sri-lanka"
-                  className="px-6 py-3.5 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-sm transition-colors"
+                  href="/visa-assistance-sri-lanka#transit-trap-checker"
+                  className="px-6 py-3.5 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-sm transition-colors shadow-lg"
                 >
-                  Open Visa Requirements Guide →
+                  Launch Transit-Visa Trap Checker →
                 </Link>
                 <button
                   type="button"
                   onClick={() => {
-                    setModalDest("Visa Assistance & Holiday Quote");
+                    setModalDest("Visa & Transit Route Verification");
                     setModalOpen(true);
                   }}
                   className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 cursor-pointer transition-colors"
                 >
-                  Speak to Visa Advisor
+                  Speak to Colombo Visa Advisor
                 </button>
               </div>
             </div>
 
             <div className="lg:col-span-5 grid grid-cols-2 gap-3.5 text-xs">
               {[
-                { country: "🇲🇻 Maldives", rule: "Free 30-Day VoA", time: "75m from CMB" },
-                { country: "🇦🇪 Dubai & UAE", rule: "30-Day e-Visa", time: "3–4 working days" },
-                { country: "🇦🇿 Baku Azerbaijan", rule: "ASAN e-Visa", time: "3 working days" },
-                { country: "🇸🇬 Singapore", rule: "Authorized e-Visa", time: "3–5 working days" },
-                { country: "🇻🇳 Vietnam", rule: "90-Day e-Visa", time: "3–5 working days" },
-                { country: "🇪🇺 Schengen & UK", rule: "Full VFS File Desk", time: "Colombo + London" },
+                { country: "🇹🇭 Thailand (Updated!)", rule: "e-Visa Required (LKR 12,000)", time: "Post-Sep 15, 2026 Rule" },
+                { country: "🇲🇻 Maldives", rule: "Free 30-Day VoA", time: "75m direct from CMB" },
+                { country: "🇦🇪 Dubai & UAE", rule: "Sponsored e-Visa", time: "LKR 28,500 • 3–4 days" },
+                { country: "🇸🇬 Singapore", rule: "Form 14A e-Visa", time: "Watch LCC self-transfers!" },
+                { country: "🇭🇰🇬🇧 HKG / London", rule: "Airside Transit Trap!", time: "Check DATV / HK rules" },
+                { country: "🇪🇺 Schengen & UK", rule: "Full VFS File Desk", time: "Colombo + London HQ" },
               ].map((item) => (
                 <div
                   key={item.country}

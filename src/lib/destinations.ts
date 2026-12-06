@@ -69,9 +69,9 @@ export const destinations: DestinationHub[] = [
     airlinesFromCmb: ["SriLankan Airlines", "Thai Airways", "Thai AirAsia"],
     bestTimeToVisit: "November to April (Cool & Dry) • Year-round shopping",
     currency: "Thai Baht (THB)",
-    visaBadge: "Visa-Free / ETA Entry Check",
+    visaBadge: "Thai e-Visa Required (LKR 12,000)",
     visaSummaryForSriLankans:
-      "Sri Lankan passport holders enjoy simplified tourist entry / e-Visa facilitation; our Colombo visa desk verifies current DTV/ETA & 60-day tourist rules and prepares all hotel & flight confirmations.",
+      "Important 2026 Update: Effective September 15, 2026, Thailand removed Sri Lanka from its visa-free list. Sri Lankan passport holders now require an online Thai Tourist e-Visa (thaievisa.go.th, LKR 12,000 embassy fee, 3–7 working days) plus the TDAC arrival card—all handled end-to-end by our Colombo visa desk.",
     startingPriceLkr: "LKR 239,000",
     numericPriceLkr: 239000,
     popularCities: ["Bangkok", "Pattaya", "Phuket", "Krabi"],
