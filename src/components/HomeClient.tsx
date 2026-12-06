@@ -10,7 +10,7 @@ import { destinations as defaultDestinations, type DestinationHub, type Destinat
 import { packages as defaultPackages, type PackageDetail } from "@/lib/packages";
 import { collections } from "@/lib/collections";
 import { guides } from "@/lib/guides";
-import { LKR_BRACKETS, type LkrBracket } from "@/lib/siteConfig";
+import { CONTACT_INFO, LKR_BRACKETS, type LkrBracket } from "@/lib/siteConfig";
 
 const TIER_TABS: { id: "all" | DestinationTier; label: string }[] = [
   { id: "all", label: "All 10 Hubs" },
@@ -23,11 +23,13 @@ const TIER_TABS: { id: "all" | DestinationTier; label: string }[] = [
 interface HomeClientProps {
   initialPackages?: PackageDetail[];
   initialDestinations?: DestinationHub[];
+  brandFaqs?: { question: string; answer: string }[];
 }
 
 export default function HomeClient({
   initialPackages = defaultPackages,
   initialDestinations = defaultDestinations,
+  brandFaqs = [],
 }: HomeClientProps) {
   const [livePackages] = useState<PackageDetail[]>(initialPackages);
   const [liveDestinations] = useState<DestinationHub[]>(initialDestinations);
@@ -36,6 +38,7 @@ export default function HomeClient({
   const [searchText, setSearchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalDest, setModalDest] = useState("Thailand");
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const filteredPackages = livePackages.filter((pkg) => {
     const matchesBracket = selectedBracket === "all" || pkg.lkrBracket === selectedBracket;
@@ -332,6 +335,94 @@ export default function HomeClient({
                 </div>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* Brand Authority, Official Sitelink Hub & Frequently Asked Questions */}
+        <section
+          aria-labelledby="about-tucan-holidays-heading"
+          className="bg-white border-t border-gray-200/80 py-14"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left Column: Official Brand Overview & Sitelink Anchors */}
+            <div className="lg:col-span-7 space-y-5">
+              <div>
+                <span className="text-xs font-black uppercase tracking-wider text-toucan-green">
+                  Official Website • Colombo &amp; London
+                </span>
+                <h2
+                  id="about-tucan-holidays-heading"
+                  className="text-2xl sm:text-3xl font-black text-toucan-charcoal mt-1 leading-tight"
+                >
+                  Tucan Holidays Sri Lanka — Outbound Tours &amp; Bespoke Holidays from Colombo
+                </h2>
+              </div>
+
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                <strong>Tucan Holidays Sri Lanka</strong> (<span className="font-semibold text-toucan-charcoal">tucanholidays.lk</span>) is Colombo&apos;s dedicated outbound travel specialist, combining local Sri Lankan concierge care in <strong>Colombo 03</strong> with the global contracting power of our UK-registered <strong>London Client Management HQ</strong>. From quick direct flights out of Bandaranaike International Airport (CMB) to the Maldives, Thailand, Malaysia, Singapore, Bali, and Dubai, to escorted European &amp; UK itineraries, every holiday is quoted transparently in Sri Lankan Rupees (LKR).
+              </p>
+
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Whether you are planning an Avurudu or December family holiday, a private pool-villa honeymoon, or a corporate incentive tour, the <strong>Tucan Holidays Colombo</strong> team handles return flights, vetted 4★ &amp; 5★ stays, private transfers, and end-to-end Sri Lankan passport visa preparation—reachable directly on WhatsApp at{" "}
+                <strong className="text-toucan-charcoal">{CONTACT_INFO.colomboWhatsappDisplay}</strong>.
+              </p>
+
+              {/* Clean Sitelink Navigation Pills for Crawlers & Users */}
+              <nav aria-label="Tucan Holidays Sri Lanka Quick Links" className="pt-2 flex flex-wrap gap-2.5">
+                {[
+                  { label: "All Holiday Packages", href: "/packages" },
+                  { label: "Group Tours from Colombo", href: "/outbound-tours-from-sri-lanka" },
+                  { label: "Sri Lankan Visa Desk", href: "/visa-assistance-sri-lanka" },
+                  { label: "Tailor-Made Quote", href: "/tailor-made-quote" },
+                  { label: "About Tucan Holidays", href: "/about-us" },
+                  { label: "Colombo 03 Office", href: "/contact-colombo" },
+                ].map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="px-3.5 py-2 rounded-full bg-toucan-cream hover:bg-toucan-yellow hover:text-toucan-charcoal text-xs font-bold text-toucan-charcoal border border-gray-200 transition-colors"
+                  >
+                    {link.label} →
+                  </Link>
+                ))}
+              </nav>
+            </div>
+
+            {/* Right Column: Synchronized Brand FAQs */}
+            {brandFaqs.length > 0 && (
+              <div className="lg:col-span-5 bg-toucan-cream/60 rounded-3xl border border-gray-200 p-6 sm:p-7 space-y-4">
+                <h3 className="text-lg sm:text-xl font-extrabold text-toucan-charcoal">
+                  Tucan Holidays — Frequently Asked Questions
+                </h3>
+                <div className="space-y-2.5">
+                  {brandFaqs.map((faq, idx) => {
+                    const isOpen = openFaqIdx === idx;
+                    return (
+                      <div
+                        key={idx}
+                        className="bg-white rounded-2xl border border-gray-200/90 overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                          className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-toucan-charcoal hover:bg-toucan-cream/40 cursor-pointer"
+                        >
+                          <span>{faq.question}</span>
+                          <span className="text-toucan-green text-base shrink-0">
+                            {isOpen ? "−" : "+"}
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <div className="px-4 pb-4 pt-2.5 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100">
+                            {faq.answer}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       </main>

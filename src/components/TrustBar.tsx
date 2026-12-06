@@ -31,8 +31,9 @@ export default function TrustBar() {
   ];
 
   return (
-    <section className="bg-white py-12 border-b border-gray-100">
+    <section aria-label="Why Book with Tucan Holidays Sri Lanka" className="bg-white py-12 border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Why Sri Lankan Travellers Choose Tucan Holidays</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.map((pillar, idx) => (
             <div

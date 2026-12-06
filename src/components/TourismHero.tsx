@@ -148,7 +148,7 @@ export default function TourismHero({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={s.image}
-              alt={s.destination}
+              alt={`${s.destination} holiday packages from Colombo – Tucan Holidays Sri Lanka`}
               className={`w-full h-full object-cover object-center ${
                 isActive ? "animate-hero-zoom" : ""
               }`}
@@ -163,13 +163,15 @@ export default function TourismHero({
       {/* Minimal Foreground Content Anchored Cleanly at Bottom */}
       <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 space-y-6">
         <div className="max-w-2xl space-y-3">
-          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-toucan-charcoal/85 backdrop-blur-md border border-toucan-yellow/50 text-xs font-bold tracking-wide text-toucan-yellow shadow-sm">
-            {slide.eyebrow}
-          </span>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.08] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-            {slide.headline}
+          <h1 className="inline-flex flex-wrap items-center gap-1.5 px-3.5 py-1 rounded-full bg-toucan-charcoal/85 backdrop-blur-md border border-toucan-yellow/50 text-xs font-bold tracking-wide text-toucan-yellow shadow-sm">
+            <span>Tucan Holidays Sri Lanka</span>
+            <span className="text-white/50">•</span>
+            <span>{slide.eyebrow}</span>
           </h1>
+
+          <p className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.08] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+            {slide.headline}
+          </p>
 
           <p className="text-sm sm:text-lg text-white/95 leading-relaxed font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] max-w-xl">
             {slide.subline}

@@ -1,25 +1,85 @@
-import { COMPANY_NAME, CONTACT_INFO, SITE_URL } from "./siteConfig";
+import { BRAND_TAGLINE, COMPANY_NAME, CONTACT_INFO, SITE_URL } from "./siteConfig";
 
 export { SITE_URL, COMPANY_NAME };
 
 export function getOrganizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "TravelAgency",
+    "@type": ["TravelAgency", "Organization"],
+    "@id": `${SITE_URL}/#organization`,
     name: COMPANY_NAME,
+    legalName: `${COMPANY_NAME} Sri Lanka`,
+    alternateName: [
+      "Tucan Holidays Sri Lanka",
+      "Tucan Holidays Colombo",
+      "Tucan Holidays LK",
+      "Toucan Holidays Sri Lanka",
+      "tucanholidays.lk",
+    ],
+    slogan: BRAND_TAGLINE,
     url: SITE_URL,
-    logo: `${SITE_URL}/images/logo.png`,
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}/#logo`,
+      url: `${SITE_URL}/images/logo.png`,
+      contentUrl: `${SITE_URL}/images/logo.png`,
+      caption: `${COMPANY_NAME} Sri Lanka`,
+    },
+    image: `${SITE_URL}/images/hero/maldives.webp`,
     description:
-      "Outbound tour operator from Colombo (CMB), Sri Lanka with London & Colombo dual-jurisdiction expertise. All-inclusive LKR holiday packages, Sri Lankan passport visa assistance, escorted group tours, and luxury tailor-made escapes.",
+      "Tucan Holidays Sri Lanka is Colombo's outbound tour operator backed by London & Colombo dual-jurisdiction expertise—offering transparent all-inclusive LKR holiday packages from Colombo (CMB), Sri Lankan passport visa assistance, escorted group tours, and tailor-made luxury escapes.",
     email: CONTACT_INFO.email,
     telephone: CONTACT_INFO.colomboPhoneDisplay,
+    priceRange: "LKR 125,000 - LKR 850,000",
+    currenciesAccepted: "LKR",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Level 4, Galle Road Regional Desk, Colombo 03",
       addressLocality: "Colombo",
+      addressRegion: "Western Province",
+      postalCode: "00300",
       addressCountry: "LK",
     },
-    areaServed: ["LK", "GB"],
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 6.9061,
+      longitude: 79.851,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:00",
+        closes: "19:00",
+      },
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: CONTACT_INFO.colomboPhoneDisplay,
+        contactType: "customer service",
+        email: CONTACT_INFO.email,
+        areaServed: ["LK", "GB"],
+        availableLanguage: ["English", "Sinhala", "Tamil"],
+      },
+    ],
+    areaServed: [
+      { "@type": "Country", name: "Sri Lanka" },
+      { "@type": "Country", name: "United Kingdom" },
+    ],
+    knowsAbout: [
+      "Outbound tour packages from Sri Lanka",
+      "All-inclusive LKR holiday packages from Colombo (CMB)",
+      "Sri Lankan passport tourist visa assistance",
+      "Escorted group tours and luxury honeymoons",
+    ],
     sameAs: [CONTACT_INFO.facebookUrl, CONTACT_INFO.instagramUrl],
   };
 }
@@ -28,12 +88,46 @@ export function getWebsiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     name: `${COMPANY_NAME} Sri Lanka`,
+    alternateName: [
+      COMPANY_NAME,
+      "Tucan Holidays LK",
+      "Tucan Holidays Colombo",
+      "tucanholidays.lk",
+    ],
     url: SITE_URL,
+    inLanguage: "en-LK",
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/packages?q={search_term_string}`,
       "query-input": "required name=search_term_string",
+    },
+  };
+}
+
+export function getHomeWebPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/#webpage`,
+    url: SITE_URL,
+    name: "Tucan Holidays Sri Lanka | Official Site – Outbound Tours & Holidays from Colombo",
+    description:
+      "Official website of Tucan Holidays Sri Lanka. Book all-inclusive outbound holiday packages in LKR departing Colombo (CMB) with Sri Lankan passport visa assistance and London & Colombo support.",
+    inLanguage: "en-LK",
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
+    },
+    about: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/images/hero/maldives.webp`,
     },
   };
 }
