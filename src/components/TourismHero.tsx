@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { LkrBracket } from "@/lib/siteConfig";
 import type { DestinationHub } from "@/lib/destinations";
@@ -100,6 +100,7 @@ export default function TourismHero({
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [travelSeason, setTravelSeason] = useState("Flexible Dates");
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const slides = HERO_SLIDES.map((s) => {
     const liveMatch = destinations.find((d) => d.slug === s.destSlug);
@@ -110,13 +111,34 @@ export default function TourismHero({
     };
   });
 
+  const goNextSlide = useCallback(() => {
+    setActiveSlideIdx((prev) => (prev + 1) % slides.length);
+  }, [slides.length]);
+
+  const goPrevSlide = useCallback(() => {
+    setActiveSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
+  }, [slides.length]);
+
   useEffect(() => {
     if (paused) return;
-    const timer = setInterval(() => {
-      setActiveSlideIdx((prev) => (prev + 1) % slides.length);
-    }, 6000);
+    const timer = setInterval(goNextSlide, 6000);
     return () => clearInterval(timer);
-  }, [paused, slides.length]);
+  }, [paused, goNextSlide]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const deltaX = endX - touchStartX.current;
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0) goNextSlide();
+      else goPrevSlide();
+    }
+    touchStartX.current = null;
+  };
 
   const slide = slides[activeSlideIdx];
 
@@ -132,8 +154,69 @@ export default function TourismHero({
     <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       className="relative h-[560px] sm:h-[620px] lg:h-[660px] bg-toucan-charcoal text-white overflow-hidden flex flex-col justify-end"
     >
+      {/* Desktop Frosted Glass Left / Right Slider Arrow Controls */}
+      <button
+        type="button"
+        onClick={goPrevSlide}
+        aria-label="Previous destination slide"
+        className="hidden md:flex absolute left-4 xl:left-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-black/45 hover:bg-toucan-yellow text-white hover:text-toucan-charcoal backdrop-blur-md border border-white/30 hover:border-toucan-yellow items-center justify-center shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
+      >
+        <svg
+          className="w-5 h-5 transition-transform duration-200 group-hover:-translate-x-0.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        onClick={goNextSlide}
+        aria-label="Next destination slide"
+        className="hidden md:flex absolute right-4 xl:right-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-black/45 hover:bg-toucan-yellow text-white hover:text-toucan-charcoal backdrop-blur-md border border-white/30 hover:border-toucan-yellow items-center justify-center shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
+      >
+        <svg
+          className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      {/* Mobile Compact Frosted Slider Pill (Top-Right, Never Blocks Headline) */}
+      <div className="flex md:hidden items-center gap-1 absolute top-4 right-4 z-20 p-1 rounded-full bg-black/50 backdrop-blur-md border border-white/25 shadow-lg">
+        <button
+          type="button"
+          onClick={goPrevSlide}
+          aria-label="Previous slide"
+          className="w-7 h-7 rounded-full hover:bg-white/20 active:bg-toucan-yellow active:text-toucan-charcoal flex items-center justify-center text-white transition-colors cursor-pointer"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <span className="px-1.5 text-[11px] font-extrabold tracking-wider text-white/90 tabular-nums">
+          {activeSlideIdx + 1}/{slides.length}
+        </span>
+        <button
+          type="button"
+          onClick={goNextSlide}
+          aria-label="Next slide"
+          className="w-7 h-7 rounded-full hover:bg-white/20 active:bg-toucan-yellow active:text-toucan-charcoal flex items-center justify-center text-white transition-colors cursor-pointer"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
       {/* Clean, Unobstructed Full-Screen Destination Photography */}
       {slides.map((s, idx) => {
         const isActive = idx === activeSlideIdx;
