@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { DestinationHub } from "@/lib/destinations";
 import type { PackageDetail } from "@/lib/packages";
@@ -19,6 +19,15 @@ export default function DestinationClient({
 }: DestinationClientProps) {
   const [selectedBracket, setSelectedBracket] = useState<LkrBracket["id"]>("all");
   const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    const handleGlobalEnquire = (e: Event) => {
+      e.preventDefault();
+      setModalOpen(true);
+    };
+    window.addEventListener("tucan:open-enquiry", handleGlobalEnquire);
+    return () => window.removeEventListener("tucan:open-enquiry", handleGlobalEnquire);
+  }, []);
 
   const filteredPackages =
     selectedBracket === "all"

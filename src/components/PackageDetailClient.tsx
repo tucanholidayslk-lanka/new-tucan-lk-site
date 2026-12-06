@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { PackageDetail } from "@/lib/packages";
 import QuickEnquiryModal from "@/components/QuickEnquiryModal";
@@ -25,14 +25,23 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
   const [openDay, setOpenDay] = useState<number | string>(pkg.itinerary[0]?.day ?? "all");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  useEffect(() => {
+    const handleGlobalEnquire = (e: Event) => {
+      e.preventDefault();
+      setModalOpen(true);
+    };
+    window.addEventListener("tucan:open-enquiry", handleGlobalEnquire);
+    return () => window.removeEventListener("tucan:open-enquiry", handleGlobalEnquire);
+  }, []);
+
   const whatsappHref = buildWhatsappUrl(
     `Hi Tucan Holidays Colombo! I'm interested in "${pkg.name}" (from ${pkg.startingPriceLkr}). Please share available CMB departure dates.`
   );
 
   return (
     <>
-      {/* Clean, Immersive Holiday Package Hero */}
-      <section className="relative h-[400px] sm:h-[460px] lg:h-[500px] bg-toucan-charcoal text-white overflow-hidden flex flex-col justify-end">
+      {/* Clean, Immersive Holiday Package Hero + Desktop Quote Box */}
+      <section className="relative min-h-[420px] sm:min-h-[460px] lg:min-h-[560px] bg-toucan-charcoal text-white overflow-hidden flex items-end lg:items-center py-10 sm:py-12 lg:py-14">
         <div className="absolute inset-0 z-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -40,57 +49,163 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
             alt={pkg.name}
             className="w-full h-full object-cover object-center animate-hero-zoom"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/15" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/25" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-medium text-white shadow-sm">
-              <Link href="/" className="hover:text-toucan-yellow transition-colors">
-                Home
-              </Link>
-              <span className="text-white/50">/</span>
-              <Link href={`/destinations/${pkg.destinationSlug}`} className="hover:text-toucan-yellow transition-colors">
-                {pkg.destinationName}
-              </Link>
-              <span className="text-white/50">/</span>
-              <span className="text-toucan-yellow font-bold truncate max-w-xs sm:max-w-md">
-                {pkg.name}
-              </span>
-            </nav>
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Hero Column: Package Identity & Highlights */}
+          <div className="lg:col-span-7 space-y-3.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <nav
+                aria-label="Breadcrumb"
+                className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-medium text-white shadow-sm"
+              >
+                <Link href="/" className="hover:text-toucan-yellow transition-colors">
+                  Home
+                </Link>
+                <span className="text-white/50">/</span>
+                <Link
+                  href={`/destinations/${pkg.destinationSlug}`}
+                  className="hover:text-toucan-yellow transition-colors"
+                >
+                  {pkg.destinationName}
+                </Link>
+                <span className="text-white/50">/</span>
+                <span className="text-toucan-yellow font-bold truncate max-w-[200px] sm:max-w-xs">
+                  {pkg.name}
+                </span>
+              </nav>
 
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-toucan-charcoal/85 backdrop-blur-md border border-toucan-yellow/50 text-xs font-bold tracking-wide text-toucan-yellow shadow-sm">
-              {pkg.duration} • {pkg.hotelCategory} • {pkg.visaBadge}
-            </span>
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-toucan-charcoal/85 backdrop-blur-md border border-toucan-yellow/50 text-xs font-bold tracking-wide text-toucan-yellow shadow-sm">
+                {pkg.duration} • {pkg.hotelCategory} • {pkg.visaBadge}
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+              {pkg.name}
+            </h1>
+
+            <p className="text-sm sm:text-lg text-white/95 max-w-2xl leading-snug font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
+              {pkg.tagline}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <span className="inline-flex items-center px-3.5 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
+                ✈️ {pkg.cmbFlightSummary}
+              </span>
+              <span className="inline-flex items-center px-3.5 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
+                ★ {pkg.rating.toFixed(1)}/5 ({pkg.reviewsCount} Reviews)
+              </span>
+            </div>
+
+            {/* Mobile / Tablet Quick Price & CTA Strip inside Hero (Desktop shows full Quote Card on right) */}
+            <div className="flex flex-wrap items-center gap-3 pt-2 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setModalOpen(true)}
+                className="px-6 py-3 rounded-full bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-extrabold text-xs sm:text-sm transition-colors shadow-lg cursor-pointer"
+              >
+                Quote from {pkg.startingPriceLkr} →
+              </button>
+              <span className="inline-flex items-center px-3.5 py-2.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
+                Deposit {pkg.depositLkr}
+              </span>
+            </div>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-4xl leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-            {pkg.name}
-          </h1>
+          {/* Right Hero Column (Desktop): All-Inclusive Colombo Departure Quote Card */}
+          <div className="hidden lg:block lg:col-span-5">
+            <div className="bg-white text-toucan-charcoal p-6 xl:p-7 rounded-3xl border-2 border-toucan-yellow shadow-2xl space-y-4">
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-toucan-green">
+                  All-Inclusive Colombo Departure
+                </span>
+                <div className="flex items-baseline gap-2 mt-1">
+                  <span className="text-3xl font-black text-toucan-charcoal">
+                    {pkg.startingPriceLkr}
+                  </span>
+                  <span className="text-xs text-gray-500 font-semibold">per person (twin)</span>
+                </div>
+                <p className="text-xs text-gray-600 mt-1">
+                  Lock your seat with a low deposit of{" "}
+                  <strong className="text-toucan-charcoal">{pkg.depositLkr}</strong>
+                </p>
+              </div>
 
-          <p className="text-sm sm:text-lg text-white/95 max-w-2xl leading-snug font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
-            {pkg.tagline}
-          </p>
+              <div className="space-y-2 text-xs bg-toucan-cream p-3.5 rounded-2xl border border-gray-200/80">
+                <div className="flex justify-between gap-2">
+                  <span className="text-gray-500 font-semibold">Duration:</span>
+                  <span className="font-bold text-toucan-charcoal">{pkg.duration}</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-gray-500 font-semibold">Board Basis:</span>
+                  <span className="font-bold text-toucan-charcoal text-right">{pkg.boardBasis}</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-gray-500 font-semibold">Visa Support:</span>
+                  <span className="font-bold text-emerald-700 text-right">{pkg.visaBadge}</span>
+                </div>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="px-6 py-3 rounded-full bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-extrabold text-xs sm:text-sm transition-colors shadow-lg cursor-pointer"
-            >
-              Book from {pkg.startingPriceLkr} →
-            </button>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-3 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/30 text-white font-bold text-xs sm:text-sm transition-colors shadow-md"
-            >
-              Ask on WhatsApp
-            </a>
-            <span className="hidden md:inline-flex items-center px-3.5 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
-              Deposit {pkg.depositLkr} • ★ {pkg.rating.toFixed(1)}/5
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(true)}
+                  className="w-full py-3.5 px-5 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-sm transition-colors shadow-sm cursor-pointer"
+                >
+                  Request Instant LKR Quote →
+                </button>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center transition-colors"
+                >
+                  WhatsApp Colombo Desk
+                </a>
+                <Link
+                  href="/tailor-made-quote"
+                  className="block w-full py-2.5 px-5 rounded-xl border border-toucan-charcoal/20 hover:bg-toucan-cream text-toucan-charcoal font-bold text-xs text-center transition-colors"
+                >
+                  Customise Dates, Hotels or Pax
+                </Link>
+              </div>
+
+              <div className="pt-3 border-t border-gray-100 text-[11px] text-gray-500 space-y-1">
+                <p>✓ Backed by London &amp; Colombo Dual-Jurisdiction Team</p>
+                <p>✓ Complete Sri Lankan Passport Visa File Assistance</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile / Tablet Key Package Summary Strip */}
+      <section className="lg:hidden bg-white border-b border-gray-200 px-4 sm:px-6 py-4">
+        <div className="max-w-7xl mx-auto grid grid-cols-3 gap-2 text-center">
+          <div className="p-2.5 rounded-2xl bg-toucan-cream border border-gray-200/80">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-500">
+              From (Twin)
+            </span>
+            <span className="block text-xs sm:text-sm font-black text-toucan-charcoal mt-0.5">
+              {pkg.startingPriceLkr}
+            </span>
+          </div>
+          <div className="p-2.5 rounded-2xl bg-toucan-cream border border-gray-200/80">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-500">
+              Board Basis
+            </span>
+            <span className="block text-xs sm:text-sm font-bold text-toucan-charcoal mt-0.5 truncate">
+              {pkg.boardBasis}
+            </span>
+          </div>
+          <div className="p-2.5 rounded-2xl bg-toucan-cream border border-gray-200/80">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+              Visa Desk
+            </span>
+            <span className="block text-xs sm:text-sm font-bold text-emerald-800 mt-0.5 truncate">
+              Included
             </span>
           </div>
         </div>
@@ -165,9 +280,9 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
           </section>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
-          {/* Main Left Column */}
-          <div className="lg:col-span-2 space-y-10">
+        <div className="space-y-10">
+          {/* Main Itinerary Content */}
+          <div className="space-y-10">
             {/* Overview & The 5 Cs */}
             <div className="bg-white p-7 sm:p-10 rounded-3xl border border-gray-200 shadow-sm space-y-6">
               <h2 className="text-2xl font-extrabold text-toucan-charcoal">Itinerary Overview</h2>
@@ -371,47 +486,25 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
                 </div>
               </div>
             )}
-          </div>
 
-          {/* Sticky Right Sidebar */}
-          <aside className="lg:sticky lg:top-24 space-y-6">
-            <div className="bg-white p-6 sm:p-7 rounded-3xl border-2 border-toucan-yellow shadow-lg space-y-5">
-              <div>
-                <span className="text-xs font-extrabold uppercase tracking-wider text-toucan-green">
-                  All-Inclusive Colombo Departure
+            {/* Bottom Desktop Conversion Banner */}
+            <div className="bg-toucan-charcoal text-white p-7 sm:p-9 rounded-3xl border border-toucan-yellow/40 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-toucan-yellow">
+                  Colombo &amp; London Concierge Desk
                 </span>
-                <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-3xl font-black text-toucan-charcoal">
-                    {pkg.startingPriceLkr}
-                  </span>
-                  <span className="text-xs text-gray-500 font-semibold">per person (twin)</span>
-                </div>
-                <p className="text-xs text-gray-600 mt-1">
-                  Lock your seat with a low deposit of{" "}
-                  <strong className="text-toucan-charcoal">{pkg.depositLkr}</strong>
+                <h3 className="text-xl sm:text-2xl font-black">
+                  Ready to plan {pkg.name}?
+                </h3>
+                <p className="text-xs sm:text-sm text-white/80">
+                  From <strong className="text-toucan-yellow">{pkg.startingPriceLkr}</strong> pp • Lock in with {pkg.depositLkr} deposit &amp; full visa support.
                 </p>
               </div>
-
-              <div className="space-y-2.5 text-xs bg-toucan-cream p-4 rounded-2xl border border-gray-200/80">
-                <div className="flex justify-between gap-2">
-                  <span className="text-gray-500 font-semibold">Duration:</span>
-                  <span className="font-bold text-toucan-charcoal">{pkg.duration}</span>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-gray-500 font-semibold">Board Basis:</span>
-                  <span className="font-bold text-toucan-charcoal text-right">{pkg.boardBasis}</span>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-gray-500 font-semibold">Visa Support:</span>
-                  <span className="font-bold text-emerald-700 text-right">{pkg.visaBadge}</span>
-                </div>
-              </div>
-
-              <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="w-full py-3.5 px-5 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-sm transition-colors shadow-sm cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-sm transition-colors shadow-sm cursor-pointer"
                 >
                   Request Instant LKR Quote →
                 </button>
@@ -419,24 +512,13 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center transition-colors"
+                  className="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center transition-colors"
                 >
                   WhatsApp Colombo Desk
                 </a>
-                <Link
-                  href="/tailor-made-quote"
-                  className="block w-full py-3 px-5 rounded-xl border border-toucan-charcoal/20 hover:bg-toucan-cream text-toucan-charcoal font-bold text-xs text-center transition-colors"
-                >
-                  Customise Dates, Hotels or Pax
-                </Link>
-              </div>
-
-              <div className="pt-4 border-t border-gray-100 text-[11px] text-gray-500 space-y-1">
-                <p>✓ Backed by London &amp; Colombo Dual-Jurisdiction Team</p>
-                <p>✓ Complete Sri Lankan Passport Visa File Assistance</p>
               </div>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
 

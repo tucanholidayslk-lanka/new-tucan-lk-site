@@ -72,8 +72,8 @@ export default function QuickEnquiryModal({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-gray-200 overflow-hidden">
-        <div className="bg-toucan-charcoal text-white px-6 py-5 flex items-start justify-between gap-4">
+      <div className="relative w-full max-w-lg max-h-[90dvh] flex flex-col bg-white rounded-3xl shadow-2xl border border-gray-200 overflow-hidden">
+        <div className="bg-toucan-charcoal text-white px-6 py-5 flex items-start justify-between gap-4 shrink-0">
           <div>
             <span className="text-[11px] font-black uppercase tracking-wider text-toucan-yellow">
               Colombo &amp; London Concierge Desk
@@ -95,7 +95,7 @@ export default function QuickEnquiryModal({
           </button>
         </div>
 
-        <div className="p-6">
+        <div className="p-6 overflow-y-auto">
           {submittedRef ? (
             <div className="text-center py-4 space-y-4">
               <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-black">
