@@ -7,7 +7,7 @@ import {
   visaCountries,
 } from "@/lib/visaData";
 import { buildWhatsappUrl, CONTACT_INFO } from "@/lib/siteConfig";
-import QuickEnquiryModal from "@/components/QuickEnquiryModal";
+import { triggerVisaFormPrefill } from "@/components/VisaApplicationForm";
 
 interface PresetScenario {
   label: string;
@@ -71,7 +71,6 @@ export default function TransitVisaChecker() {
   const [transitHubIds, setTransitHubIds] = useState<string[]>([]);
   const [ticketType, setTicketType] = useState<"single-pnr" | "self-transfer">("single-pnr");
   const [holdsExemptVisa, setHoldsExemptVisa] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
 
   const toggleTransitHub = (hubId: string) => {
     setTransitHubIds((prev) =>
@@ -99,6 +98,17 @@ export default function TransitVisaChecker() {
     transitHubIds.length === 0
       ? `CMB → ${result.destination.country} (Direct)`
       : `CMB → ${result.hubEvaluations.map((h) => h.hub.code).join(" → ")} → ${result.destination.country}`;
+
+  const sendRouteToVisaForm = (serviceType: string) => {
+    triggerVisaFormPrefill({
+      countryId: destinationId,
+      serviceType,
+      transitRoute: `${routeSummaryLabel} (${
+        ticketType === "self-transfer" ? "Separate / LCC Tickets" : "Single Through-Ticket"
+      })`,
+      departureDate: departureDate || undefined,
+    });
+  };
 
   const whatsappCheckHref = buildWhatsappUrl(
     `Hi Tucan Holidays Colombo Visa Desk! Please verify my Sri Lankan passport route: ${routeSummaryLabel}. Travel dates: ${
@@ -419,10 +429,12 @@ export default function TransitVisaChecker() {
 
               <button
                 type="button"
-                onClick={() => setModalOpen(true)}
+                onClick={() =>
+                  sendRouteToVisaForm("BIA Transit-Visa & Safe Flight Route Audit")
+                }
                 className="shrink-0 px-5 py-3 rounded-xl bg-toucan-charcoal hover:bg-toucan-charcoal/90 text-white font-extrabold text-xs sm:text-sm transition-colors cursor-pointer"
               >
-                Verify My Route with Visa Desk →
+                Verify My Route with Visa Desk ↓
               </button>
             </div>
 
@@ -580,10 +592,12 @@ export default function TransitVisaChecker() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setModalOpen(true)}
+                  onClick={() =>
+                    sendRouteToVisaForm("Visa + Flights + Hotel Package (All-In LKR)")
+                  }
                   className="px-5 py-3 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-black text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
                 >
-                  Handle My Visa + Safe Flights →
+                  Open Visa Filing Form ↓
                 </button>
                 <a
                   href={whatsappCheckHref}
@@ -598,12 +612,6 @@ export default function TransitVisaChecker() {
           </div>
         </div>
       </section>
-
-      <QuickEnquiryModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        defaultDestination={`${result.destination.country} Visa & Safe Flight Check (${routeSummaryLabel})`}
-      />
     </>
   );
 }

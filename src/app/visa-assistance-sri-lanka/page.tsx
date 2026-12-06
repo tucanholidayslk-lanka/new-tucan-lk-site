@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TransitVisaChecker from "@/components/TransitVisaChecker";
 import VisaAssistantClient from "@/components/VisaAssistantClient";
+import VisaApplicationForm from "@/components/VisaApplicationForm";
 import PageHero from "@/components/PageHero";
 import { getFaqSchema, SITE_URL } from "@/lib/seo";
 
@@ -63,8 +64,8 @@ export default function VisaAssistancePage() {
         title="Passport Visa & Transit-Trap Checker"
         subtitle="Check real-time 2026 visa rules (including Thailand's Sep 15, 2026 update), exact LKR fees, Colombo turnaround times, and layover traps before you book flights."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Visa & Transit Checker" }]}
-        primaryCta={{ label: "Check My Route Below ↓", href: "#transit-trap-checker" }}
-        secondaryCta={{ label: "Plan Visa + Holiday", href: "/tailor-made-quote" }}
+        primaryCta={{ label: "Check My Route ↓", href: "#transit-trap-checker" }}
+        secondaryCta={{ label: "Submit Visa Application ↓", href: "#visa-application-form" }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
@@ -83,6 +84,9 @@ export default function VisaAssistancePage() {
           </div>
           <VisaAssistantClient />
         </section>
+
+        {/* Dedicated Visa Assessment & Filing Form */}
+        <VisaApplicationForm />
 
         <section className="bg-white rounded-3xl border border-gray-200 p-7 sm:p-9 space-y-4">
           <h2 className="text-2xl font-black text-toucan-charcoal">

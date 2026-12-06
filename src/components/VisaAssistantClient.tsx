@@ -3,13 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { visaCountries, type VisaCountryInfo } from "@/lib/visaData";
-import QuickEnquiryModal from "@/components/QuickEnquiryModal";
+import { triggerVisaFormPrefill } from "@/components/VisaApplicationForm";
 
 export default function VisaAssistantClient() {
   const [filterType, setFilterType] = useState<"all" | VisaCountryInfo["visaType"]>("all");
   const [search, setSearch] = useState("");
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedCountry, setSelectedCountry] = useState("Dubai & UAE Visa");
 
   const filtered = visaCountries.filter((v) => {
     const matchType = filterType === "all" || v.visaType === filterType;
@@ -121,13 +119,18 @@ export default function VisaAssistantClient() {
               <div className="flex flex-wrap gap-3 pt-2 border-t border-gray-100">
                 <button
                   type="button"
-                  onClick={() => {
-                    setSelectedCountry(`${item.country} Visa Assistance`);
-                    setModalOpen(true);
-                  }}
+                  onClick={() =>
+                    triggerVisaFormPrefill({
+                      countryId: item.id,
+                      serviceType:
+                        item.visaType === "Embassy / VFS Visa"
+                          ? "VFS Schengen / UK / Australia Full Dossier"
+                          : "Standalone Tourist / e-Visa Filing Only",
+                    })
+                  }
                   className="flex-1 py-2.5 px-4 rounded-xl bg-toucan-yellow hover:bg-toucan-yellow-hover text-toucan-charcoal font-extrabold text-xs cursor-pointer transition-colors"
                 >
-                  Apply / Request Checklist →
+                  Apply / Request Checklist ↓
                 </button>
                 {item.destinationSlug && (
                   <Link
@@ -142,12 +145,6 @@ export default function VisaAssistantClient() {
           ))}
         </div>
       </div>
-
-      <QuickEnquiryModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        defaultDestination={selectedCountry}
-      />
     </>
   );
 }
