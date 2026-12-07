@@ -193,7 +193,7 @@ export default function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
           <p>
-            © {new Date().getFullYear()} Tucan Holidays (Sri Lanka &amp; United Kingdom). All rights reserved.
+            © 2027 Tucan Holidays (Sri Lanka &amp; United Kingdom). All rights reserved.
           </p>
           <p>
             All LKR package prices are subject to CMB seat &amp; currency availability at confirmation.
