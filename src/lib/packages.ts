@@ -23,25 +23,30 @@ export interface GalleryPhoto {
   url: string;
   caption: string;
   location?: string;
+  description?: string;
 }
 
 export interface PackageDetail {
   slug: string;
   name: string;
+  metaTitle?: string;
   tagline: string;
   destinationSlug: string;
   destinationName: string;
   duration: string;
   startingPriceLkr: string;
+  secondaryPriceTier?: string;
   numericPriceLkr: number;
   lkrBracket: Exclude<LkrBracket["id"], "all">;
   depositLkr: string;
+  depositNote?: string;
   rating: number;
   reviewsCount: number;
   hotelCategory: string;
   boardBasis: string;
   cmbFlightSummary: string;
   visaBadge: string;
+  trustBadges?: string[];
   styles: TravelStyleSlug[];
   heroImage: string;
   galleryImages: GalleryPhoto[];

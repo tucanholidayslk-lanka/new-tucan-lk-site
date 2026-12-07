@@ -819,4 +819,194 @@ export const packagesExtra: PackageDetail[] = [
       "Schengen visa assistance in Colombo Sri Lanka",
     ],
   },
+  {
+    slug: "shimla-manali-6-day-mountain-escape",
+    name: "6-Day Shimla & Manali Tour Package from Colombo (CMB)",
+    metaTitle:
+      "6-Day Shimla & Manali Tour Package from Colombo (CMB) | Flights + 4★ Mountain Stays in LKR",
+    tagline:
+      "Pine-scented colonial ridges, snow-dusted Himalayan valleys, and private mountain transfers—curated by Tucan's Colombo & London Dual-Jurisdiction Desk.",
+    destinationSlug: "india-tours-from-sri-lanka",
+    destinationName: "India",
+    duration: "6 Days / 5 Nights (2N Shimla + 2N Manali + 1N Chandigarh)",
+    startingPriceLkr: "LKR 248,000",
+    secondaryPriceTier: "LKR 269,000 pp (SriLankan Airlines Direct Comfort Tier)",
+    numericPriceLkr: 248000,
+    lkrBracket: "150k-250k",
+    depositLkr: "LKR 50,000 pp",
+    depositNote: "balance payable in LKR 21 days before departure",
+    rating: 4.9,
+    reviewsCount: 148,
+    hotelCategory: "Vetted 4★ Heated Mountain Hotels & City Stay",
+    boardBasis: "Half Board (5 Buffet Breakfasts + 5 Hotel Dinners)",
+    cmbFlightSummary: "Colombo (CMB) → Delhi Indira Gandhi Int'l (DEL)",
+    visaBadge: "Free Indian e-Visa Filing (~LKR 8,600 Govt Fee at Cost)",
+    trustBadges: [
+      "Colombo & London Dual-Jurisdiction Desk",
+      "SAARC Monument Rate Guidance",
+      "Dedicated Hill-Certified Private SUV",
+    ],
+    styles: [
+      "tailor-made-private-holidays",
+      "overseas-honeymoon-packages",
+      "family-and-kids-holidays",
+      "fixed-departure-group-tours",
+    ],
+    isFeatured: true,
+    heroImage: "/images/packages/shimla-manali/kufri.jpg",
+    galleryImages: [
+      {
+        url: "/images/packages/shimla-manali/kufri.jpg",
+        location: "Kufri, Shimla",
+        caption: "High-Altitude Snow & Cedar Ridges — Kufri, Shimla",
+        description:
+          "Ride up to 2,720 metres above sea level for sweeping Himalayan views, yak rides, and seasonal winter snowfields just outside Shimla.",
+      },
+      {
+        url: "/images/packages/shimla-manali/shimla-ridge.jpg",
+        location: "The Ridge, Shimla",
+        caption: "Colonial Promenade & Evening Strolls — The Ridge & Mall Road",
+        description:
+          "Walk traffic-free heritage avenues lined with neo-Gothic architecture, artisan woodwork shops, and steaming masala chai cafes overlooking the valley.",
+      },
+      {
+        url: "/images/packages/shimla-manali/solang-valley.jpg",
+        location: "Solang Valley, Manali",
+        caption: "Alpine Adventure Playground — Solang Valley, Manali",
+        description:
+          "Soar above glacier-fed meadows on the Solang ropeway, try tandem paragliding, or enjoy snow-scooter and tube rides surrounded by towering peaks.",
+      },
+      {
+        url: "/images/packages/shimla-manali/atal-tunnel.jpg",
+        location: "Atal Tunnel, Himachal",
+        caption: "Engineering Marvel Beneath the Himalayas — Atal Tunnel",
+        description:
+          "Drive through the world's longest highway tunnel above 10,000 feet to witness dramatic high-altitude landscapes on the far side of the Pir Panjal range.",
+      },
+      {
+        url: "/images/packages/shimla-manali/hidimba-temple.jpg",
+        location: "Manali Cedar Forest",
+        caption: "Ancient Cedar-Forest Shrine — Hidimba Devi Temple, Manali",
+        description:
+          "Step beneath towering deodar cedars to admire this 16th-century pagoda-style wooden temple renowned for its intricate Himalayan carvings.",
+      },
+    ],
+    overview:
+      "Crafted specifically for Sri Lankan couples, families, and small groups craving cool mountain air without exhausting transit marathons, this 6-day itinerary pairs the colonial charm of Shimla with the dramatic alpine scenery of Manali—and includes an overnight stop in Chandigarh so your return drive to the airport is relaxed and comfortable. Every mile is covered in your own private air-conditioned/heated vehicle, supported around the clock by Tucan Holidays' Colombo & London Dual-Jurisdiction Desk.",
+    highlights: [
+      "Pacing: Two full nights each in Shimla and Manali plus a strategic Chandigarh stopover to avoid back-to-back 12-hour mountain drives",
+      "Comfort: Centrally heated 4★ hotels with reliable hot water, mountain views, and daily breakfast and dinner included",
+      "Choice of Value Tier (LKR 248,000 pp, 20 kg baggage) or Non-Stop SriLankan Airlines Direct Comfort Tier (LKR 269,000 pp, 30 kg baggage + hot meals)",
+      "Dedicated hill-certified private SUV/sedan for all airport transfers, mountain passes, Solang Valley & Atal Tunnel sightseeing",
+      "Complimentary end-to-end Indian e-Tourist Visa processing by our Colombo Desk (official USD 25 / ~LKR 8,600 government fee billed at cost)",
+    ],
+    fiveCs: {
+      culture:
+        "Explore Shimla's Victorian hill-station heritage, Manali's centuries-old cedar-wood temples, and authentic Himalayan mountain villages.",
+      cuisine:
+        "Hearty daily breakfast and dinner buffets featuring North Indian, South Indian, vegetarian, and Halal-friendly dining options, plus hot ginger-honey tea along mountain passes.",
+      community:
+        "Travel with vetted Himachali mountain chauffeurs and local licensed guides who know the safest weather windows and best roadside viewpoints.",
+      content:
+        "Frame snow-dusted cedar forests in Kufri, sunset panoramas from The Ridge, and dramatic high-altitude vistas beyond the Atal Tunnel.",
+      customisation:
+        "Upgrade to river-view suites, add river rafting in Kullu, or extend your journey by 2 nights to include Agra and the Taj Mahal before flying home.",
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: "Depart Colombo (CMB), Arrive Delhi & Scenic Ascent to Shimla",
+        location: "Colombo (CMB) → Delhi (DEL) → Shimla",
+        mealsIncluded: "In-flight Meal (SriLankan Airlines option) & Hotel Dinner",
+        description:
+          "Board your morning flight from Colombo to Indira Gandhi International Airport. Meet your private Tucan Holidays chauffeur at arrivals and begin your scenic drive up into the Shivalik foothills to Shimla. Check into your heated 4★ hotel, unwind after the journey, and enjoy a warm dinner.",
+        hotel: "4★ Hotel Willow Banks, Shimla (2 Nights — Deluxe Room)",
+      },
+      {
+        day: 2,
+        title: "Kufri Snow Point & Heritage Stroll on The Ridge & Mall Road",
+        location: "Shimla → Kufri → The Ridge & Mall Road → Shimla",
+        mealsIncluded: "Buffet Breakfast & Hotel Dinner",
+        description:
+          "After breakfast, head up to Kufri to enjoy panoramic Himalayan ridge views, optional pony or yak rides, and seasonal snow activities. Return to Shimla in the afternoon for a guided walking tour along The Ridge and Mall Road, browsing local woollens, wooden handicrafts, and colonial landmarks before dinner at your hotel.",
+        hotel: "4★ Hotel Willow Banks, Shimla",
+      },
+      {
+        day: 3,
+        title: "Scenic Kullu Valley Drive to Manali",
+        location: "Shimla → Kullu → Manali",
+        mealsIncluded: "Buffet Breakfast & Hotel Dinner",
+        description:
+          "Check out after breakfast and journey through pine-covered gorges alongside the Beas River toward Manali. En route, pause in Kullu to visit a traditional handloom shawl factory—where you can see authentic pashmina and Himachali wool weaving—and optionally try mild river rafting before checking into your Manali resort.",
+        hotel: "4★ Sterling Manali (2 Nights — Classic Mountain View Room)",
+      },
+      {
+        day: 4,
+        title: "Solang Valley Adventure, Atal Tunnel & Hidimba Devi Temple",
+        location: "Manali → Solang Valley → Atal Tunnel → Hidimba Devi Temple → Manali",
+        mealsIncluded: "Buffet Breakfast & Hotel Dinner",
+        description:
+          "Dedicate the morning to Solang Valley's alpine meadows for optional cable-car rides, paragliding, or snow sports, continuing through the engineering marvel of the Atal Tunnel for breathtaking high-mountain views. In the afternoon, visit the cedar-shaded Hidimba Devi Temple and enjoy free time in Manali's lively local bazaar.",
+        hotel: "4★ Sterling Manali",
+      },
+      {
+        day: 5,
+        title: "Descend the Foothills to Planned City Chandigarh",
+        location: "Manali → Kullu Valley → Chandigarh",
+        mealsIncluded: "Buffet Breakfast & Hotel Dinner",
+        description:
+          "Enjoy a relaxed mountain breakfast before descending through scenic river valleys toward the plains to Chandigarh, India's renowned modernist planned city. Check into your comfortable 4★ city hotel in the late afternoon, with free evening time for shopping or dining before dinner.",
+        hotel: "4★ Lemon Tree Hotel, Chandigarh (1 Night — Superior Room)",
+      },
+      {
+        day: 6,
+        title: "Chandigarh to Delhi Airport & Return Flight to Colombo (CMB)",
+        location: "Chandigarh → Delhi Airport (DEL) → Colombo (CMB)",
+        mealsIncluded: "Buffet Breakfast & In-flight Meal (SriLankan Airlines option)",
+        description:
+          "After breakfast, depart Chandigarh via smooth expressway directly to Indira Gandhi International Airport in time for your afternoon/evening return flight to Colombo, carrying unforgettable Himalayan memories and souvenirs.",
+        hotel: "Return Flight to Colombo (CMB)",
+      },
+    ],
+    inclusions: [
+      "Return Flights from Colombo (CMB): Economy Class return airfare (CMB–DEL–CMB) with 20 kg checked baggage + 7 kg carry-on (Value Tier) or 30 kg checked baggage + 7 kg carry-on + hot meals on non-stop SriLankan Airlines (Comfort Tier)",
+      "5 Nights' 4★ Accommodation: 2 nights at Hotel Willow Banks (Shimla), 2 nights at Sterling Manali (Manali), and 1 night at Lemon Tree Hotel (Chandigarh) on twin/double sharing basis with heating",
+      "Half Board Meals: 5 daily hotel buffet breakfasts and 5 hotel dinners",
+      "Private Chauffeur-Driven Vehicle: Dedicated private SUV/sedan for all airport transfers, intercity mountain drives, and sightseeing, including driver allowances, fuel, state entry taxes, and parking",
+      "Visa & Dual-Jurisdiction Support: Complimentary Indian e-Visa application assistance from our Colombo office plus 24/7 WhatsApp support from Tucan Holidays' Colombo & London desks",
+    ],
+    exclusions: [
+      "Indian e-Tourist Visa Government Fee: Paid at official portal cost—USD 25 (~LKR 8,600 including bank fee) for travel between July and March, or USD 10 (~LKR 3,500) for travel between April and June",
+      "Monument Entrance Tickets (SAARC Discounted Rates for Sri Lankans: ~LKR 150–200 / INR 40–50 per protected site vs LKR 2,200+ for non-SAARC visitors)",
+      "Solang Valley Ropeway (Cable Car): ~LKR 2,750 (INR 750) per person (optional, paid on site)",
+      "Tandem Paragliding / Snow Scooter in Solang: ~LKR 5,500–9,200 (INR 1,500–2,500) per activity (optional, paid on site)",
+      "Kufri Pony / Yak Ride: ~LKR 1,850–2,900 (INR 500–800) per person (optional, paid on site)",
+      "Lunches (~LKR 1,500–2,500 per meal), room heaters (if charged separately by specific properties), tips, laundry & travel insurance (available via Tucan from LKR 4,500 pp)",
+    ],
+    faqs: [
+      {
+        question:
+          "How do Sri Lankan citizens apply for the Indian visa, and do SAARC discounts apply?",
+        answer:
+          "Sri Lankan ordinary passport holders qualify for the convenient Indian e-Tourist Visa, which is approved online within 72 hours without needing an in-person appointment at the High Commission of India in Colombo. Tucan Holidays' Colombo Desk completes and submits your online application at zero agency fee—you only pay the official government fee (~LKR 8,600 for July–March travel). Once in India, simply carry your Sri Lankan passport to claim SAARC domestic entry tariffs at protected heritage sites.",
+      },
+      {
+        question: "How does the LKR payment plan protect me from currency fluctuations?",
+        answer:
+          "You can lock in your full package rate in Sri Lankan Rupees with a deposit of LKR 50,000 per person, which immediately secures your airline seats and 4★ hotel rooms. Your remaining balance is payable in LKR up to 21 days before departure via bank transfer or card at our Colombo desk—shielding you from airfare spikes or exchange-rate shifts.",
+      },
+      {
+        question:
+          "What clothing should Sri Lankans pack, and are Halal or vegetarian meals available?",
+        answer:
+          "Even between March and June, evenings in Shimla and Manali drop to 8°C–14°C, while winter months (December to February) drop below 0°C with snowfall. Pack thermal innerwear, a windproof insulated jacket, gloves, and sturdy non-slip walking shoes; heavy snow boots and ski suits can also be rented affordably on the road to Kufri and Solang Valley (~LKR 1,100–1,800 per day). Both vegetarian and Halal-certified meals are readily arranged at our partner hotels and en-route stops upon request at booking.",
+      },
+    ],
+    targetKeywords: [
+      "Shimla Manali tour package from Sri Lanka",
+      "Shimla and Manali tour from Colombo in LKR",
+      "Himachal snow tour package from Sri Lanka",
+      "India snow holiday packages from Sri Lanka",
+    ],
+  },
 ];

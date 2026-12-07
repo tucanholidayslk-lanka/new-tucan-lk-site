@@ -649,6 +649,7 @@ export const destinations: DestinationHub[] = [
       "Curated India tour packages from Sri Lanka: Delhi-Agra-Jaipur Golden Triangle, scenic Kashmir & Himachal snow tours, Kerala backwaters, and Dambadiva Buddhist pilgrimage tours.",
     targetKeywords: [
       "India tour packages from Sri Lanka",
+      "Shimla Manali tour package from Sri Lanka",
       "Dambadiva pilgrimage tour packages from Sri Lanka",
       "Kashmir tour package from Sri Lanka",
       "Golden Triangle India tour from Colombo",
@@ -666,7 +667,14 @@ export const destinations: DestinationHub[] = [
       "Fast Indian e-Tourist Visa processing in 48–72 hours via our Colombo desk, including senior citizen & pilgrimage group batch submissions.",
     startingPriceLkr: "LKR 195,000",
     numericPriceLkr: 195000,
-    popularCities: ["Delhi", "Agra (Taj Mahal)", "Jaipur", "Bodh Gaya (Dambadiva)", "Srinagar (Kashmir)"],
+    popularCities: [
+      "Shimla & Manali",
+      "Delhi",
+      "Agra (Taj Mahal)",
+      "Jaipur",
+      "Bodh Gaya (Dambadiva)",
+      "Srinagar (Kashmir)",
+    ],
     whyVisit: [
       "Short direct flights from Colombo to Delhi, Mumbai, Chennai, Bengaluru & Kochi",
       "Iconic Golden Triangle (Taj Mahal, Amber Fort) plus snow-capped Kashmir houseboats",

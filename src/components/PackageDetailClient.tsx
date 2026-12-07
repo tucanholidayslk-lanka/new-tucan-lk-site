@@ -125,11 +125,19 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
                   <span className="text-3xl font-black text-toucan-charcoal">
                     {pkg.startingPriceLkr}
                   </span>
-                  <span className="text-xs text-gray-500 font-semibold">per person (twin)</span>
+                  <span className="text-xs text-gray-500 font-semibold">
+                    {pkg.secondaryPriceTier ? "pp (Value Tier)" : "per person (twin)"}
+                  </span>
                 </div>
+                {pkg.secondaryPriceTier && (
+                  <p className="text-xs font-bold text-toucan-green mt-1">
+                    ✈️ {pkg.secondaryPriceTier}
+                  </p>
+                )}
                 <p className="text-xs text-gray-600 mt-1">
                   Lock your seat with a low deposit of{" "}
                   <strong className="text-toucan-charcoal">{pkg.depositLkr}</strong>
+                  {pkg.depositNote ? ` (${pkg.depositNote})` : ""}
                 </p>
               </div>
 
@@ -173,8 +181,14 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
               </div>
 
               <div className="pt-3 border-t border-gray-100 text-[11px] text-gray-500 space-y-1">
-                <p>✓ Backed by London &amp; Colombo Dual-Jurisdiction Team</p>
-                <p>✓ Complete Sri Lankan Passport Visa File Assistance</p>
+                {pkg.trustBadges && pkg.trustBadges.length > 0 ? (
+                  pkg.trustBadges.map((badge, idx) => <p key={idx}>✓ {badge}</p>)
+                ) : (
+                  <>
+                    <p>✓ Backed by London &amp; Colombo Dual-Jurisdiction Team</p>
+                    <p>✓ Complete Sri Lankan Passport Visa File Assistance</p>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -243,13 +257,18 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
                     📍 {pkg.galleryImages[0].location}
                   </span>
                 )}
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="text-[11px] text-toucan-yellow font-bold uppercase tracking-wider block mb-1">
+                <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
+                  <span className="text-[11px] text-toucan-yellow font-bold uppercase tracking-wider block">
                     Signature Highlight
                   </span>
                   <p className="text-base sm:text-lg font-bold leading-snug">
                     {pkg.galleryImages[0].caption}
                   </p>
+                  {pkg.galleryImages[0].description && (
+                    <p className="text-xs text-white/85 leading-relaxed line-clamp-2">
+                      {pkg.galleryImages[0].description}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -265,14 +284,19 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                   {img.location && (
                     <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-xs text-white border border-white/20">
                       📍 {img.location}
                     </span>
                   )}
-                  <div className="absolute bottom-3 left-3 right-3 text-white">
+                  <div className="absolute bottom-3 left-3 right-3 text-white space-y-0.5">
                     <p className="text-xs font-bold leading-tight line-clamp-2">{img.caption}</p>
+                    {img.description && (
+                      <p className="text-[11px] text-white/80 leading-snug line-clamp-2">
+                        {img.description}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}

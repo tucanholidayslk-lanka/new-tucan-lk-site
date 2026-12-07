@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Package Not Found | Tucan Holidays" };
   }
 
-  const title = `${pkg.name} | From ${pkg.startingPriceLkr} | Tucan Holidays Sri Lanka`;
+  const title =
+    pkg.metaTitle || `${pkg.name} | From ${pkg.startingPriceLkr} | Tucan Holidays Sri Lanka`;
   return {
     title,
     description: pkg.overview,
