@@ -5,6 +5,10 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
+        userAgent: ["Google-Favicon", "Googlebot-Image"],
+        allow: "/",
+      },
+      {
         userAgent: "*",
         allow: "/",
         disallow: ["/admin/", "/api/"],
