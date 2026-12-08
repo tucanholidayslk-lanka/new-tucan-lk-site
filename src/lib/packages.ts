@@ -250,7 +250,7 @@ export const corePackages: PackageDetail[] = [
         location: "Genting Highlands",
       },
       {
-        url: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?q=80&w=1200&auto=format&fit=crop",
+        url: "/images/packages/kuala-lumpur-genting/gallery-4.webp",
         caption: "Iconic Batu Caves golden statue and 272 colourful steps",
         location: "Selangor, Malaysia",
       },

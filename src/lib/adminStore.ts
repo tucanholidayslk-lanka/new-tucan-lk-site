@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import os from "os";
-import { put, list } from "@vercel/blob";
+import { put, list, del } from "@vercel/blob";
 import { packages as basePackages, type PackageDetail } from "./packages";
 import { destinations as baseDestinations, type DestinationHub } from "./destinations";
 import { fixedDepartureCalendar as baseDepartures, type FixedDepartureRow } from "./collections";
@@ -73,12 +73,20 @@ function normalizeState(raw: Partial<AdminStoreState> | null | undefined): Admin
   };
 }
 
+export function isPersistentStorageConfigured(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || !process.env.VERCEL);
+}
+
 export async function readAdminStore(): Promise<AdminStoreState> {
   const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 
   if (blobToken) {
     try {
-      const { blobs } = await list({ prefix: "tucan-lk-admin/store-state", limit: 20, token: blobToken });
+      const { blobs } = await list({
+        prefix: "tucan-lk-admin/store-state",
+        limit: 100,
+        token: blobToken,
+      });
       const sorted = [...blobs].sort(
         (a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime()
       );
@@ -121,12 +129,23 @@ export async function writeAdminStore(nextState: AdminStoreState): Promise<void>
   const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
   if (blobToken) {
     try {
-      await put(BLOB_STATE_KEY, serialized, {
+      const { blobs: existing } = await list({
+        prefix: "tucan-lk-admin/store-state",
+        limit: 100,
+        token: blobToken,
+      });
+      const created = await put(BLOB_STATE_KEY, serialized, {
         access: "public",
         token: blobToken,
         addRandomSuffix: true,
         cacheControlMaxAge: 0,
       });
+      const staleUrls = existing
+        .map((b) => b.url)
+        .filter((u) => u && u !== created.url);
+      if (staleUrls.length > 0) {
+        await del(staleUrls, { token: blobToken }).catch(() => {});
+      }
       return;
     } catch (err) {
       console.warn("Vercel Blob write fallback:", err);

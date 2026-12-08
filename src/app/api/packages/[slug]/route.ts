@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import {
   getMergedPackageBySlug,
+  isPersistentStorageConfigured,
   readAdminStore,
   writeAdminStore,
 } from "@/lib/adminStore";
@@ -21,7 +22,12 @@ export async function GET(_request: Request, context: Context) {
   }
   const isCustom = store.customPackages.some((p) => p.slug === slug);
   const hasOverride = Boolean(store.packageOverrides[slug]);
-  return NextResponse.json({ package: pkg, isCustom, hasOverride });
+  return NextResponse.json({
+    package: pkg,
+    isCustom,
+    hasOverride,
+    persistentStorage: isPersistentStorageConfigured(),
+  });
 }
 
 export async function PUT(request: Request, context: Context) {
@@ -58,7 +64,11 @@ export async function PUT(request: Request, context: Context) {
     }
     revalidatePath("/outbound-tours-from-sri-lanka");
 
-    return NextResponse.json({ ok: true, package: updated });
+    return NextResponse.json({
+      ok: true,
+      package: updated,
+      persistentStorage: isPersistentStorageConfigured(),
+    });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed to update package.";
     return NextResponse.json({ error: msg }, { status: 400 });

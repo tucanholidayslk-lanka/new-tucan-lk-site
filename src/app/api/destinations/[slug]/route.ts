@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import {
   getMergedDestinationBySlug,
+  isPersistentStorageConfigured,
   readAdminStore,
   writeAdminStore,
 } from "@/lib/adminStore";
@@ -23,7 +24,11 @@ export async function GET(_request: Request, context: Context) {
     return NextResponse.json({ error: "Destination not found." }, { status: 404 });
   }
   const hasOverride = Boolean(store.destinationOverrides[slug]);
-  return NextResponse.json({ destination: dest, hasOverride });
+  return NextResponse.json({
+    destination: dest,
+    hasOverride,
+    persistentStorage: isPersistentStorageConfigured(),
+  });
 }
 
 export async function PUT(request: Request, context: Context) {
@@ -45,7 +50,11 @@ export async function PUT(request: Request, context: Context) {
     revalidatePath("/outbound-tours-from-sri-lanka");
     revalidatePath(`/destinations/${slug}`);
 
-    return NextResponse.json({ ok: true, destination: updated });
+    return NextResponse.json({
+      ok: true,
+      destination: updated,
+      persistentStorage: isPersistentStorageConfigured(),
+    });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed to update destination.";
     return NextResponse.json({ error: msg }, { status: 400 });

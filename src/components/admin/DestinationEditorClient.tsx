@@ -9,6 +9,7 @@ import { safeParseJsonResponse } from "@/lib/compressImageClient";
 export default function DestinationEditorClient({ slug }: { slug: string }) {
   const [dest, setDest] = useState<DestinationHub | null>(null);
   const [hasOverride, setHasOverride] = useState(false);
+  const [persistentStorage, setPersistentStorage] = useState(true);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -21,6 +22,9 @@ export default function DestinationEditorClient({ slug }: { slug: string }) {
         if (d.destination) {
           setDest(d.destination);
           setHasOverride(Boolean(d.hasOverride));
+          if (typeof d.persistentStorage === "boolean") {
+            setPersistentStorage(d.persistentStorage);
+          }
         } else {
           setError(d.error || "Destination not found.");
         }
@@ -66,7 +70,14 @@ export default function DestinationEditorClient({ slug }: { slug: string }) {
       } else {
         setDest((data.destination as DestinationHub) || dest);
         setHasOverride(true);
-        setNotice("Destination images & details updated live!");
+        const isPersistent =
+          typeof data.persistentStorage === "boolean" ? data.persistentStorage : persistentStorage;
+        setPersistentStorage(isPersistent);
+        setNotice(
+          isPersistent
+            ? "Destination images & details updated live!"
+            : "Saved to temporary serverless memory only — connect Vercel Blob in Vercel Dashboard → Storage so public pages receive your uploads permanently."
+        );
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Network error while saving.");
@@ -127,9 +138,27 @@ export default function DestinationEditorClient({ slug }: { slug: string }) {
         </div>
       </div>
 
+      {!persistentStorage && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-xs sm:text-sm space-y-1.5">
+          <p className="font-black">
+            ⚠️ Connect Vercel Blob Storage so Admin Uploads Show on Live Public Pages
+          </p>
+          <p className="leading-relaxed">
+            Open Vercel Dashboard → <code className="font-mono">new-tucan-lk-site</code> → Storage → Connect Store → select/create your Vercel Blob store (which sets <code className="font-mono bg-amber-100 px-1.5 py-0.5 rounded">BLOB_READ_WRITE_TOKEN</code>), then click Redeploy.
+          </p>
+        </div>
+      )}
+
       {notice && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold">
-          ✓ {notice}
+        <div
+          className={`p-4 rounded-2xl text-xs sm:text-sm font-bold ${
+            persistentStorage
+              ? "bg-emerald-50 border border-emerald-200 text-emerald-800"
+              : "bg-amber-50 border border-amber-300 text-amber-900"
+          }`}
+        >
+          {persistentStorage ? "✓ " : "⚠️ "}
+          {notice}
         </div>
       )}
       {error && (

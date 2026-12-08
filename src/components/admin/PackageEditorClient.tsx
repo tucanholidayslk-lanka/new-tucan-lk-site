@@ -15,6 +15,7 @@ export default function PackageEditorClient({ slug }: { slug: string }) {
   const [pkg, setPkg] = useState<PackageDetail | null>(null);
   const [isCustom, setIsCustom] = useState(false);
   const [hasOverride, setHasOverride] = useState(false);
+  const [persistentStorage, setPersistentStorage] = useState(true);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
@@ -28,6 +29,9 @@ export default function PackageEditorClient({ slug }: { slug: string }) {
           setPkg(d.package);
           setIsCustom(Boolean(d.isCustom));
           setHasOverride(Boolean(d.hasOverride));
+          if (typeof d.persistentStorage === "boolean") {
+            setPersistentStorage(d.persistentStorage);
+          }
         } else {
           setError(d.error || "Package not found.");
         }
@@ -76,7 +80,14 @@ export default function PackageEditorClient({ slug }: { slug: string }) {
       } else {
         setPkg((data.package as PackageDetail) || pkg);
         setHasOverride(true);
-        setSavedNotice("Saved! Public package page updated immediately.");
+        const isPersistent =
+          typeof data.persistentStorage === "boolean" ? data.persistentStorage : persistentStorage;
+        setPersistentStorage(isPersistent);
+        setSavedNotice(
+          isPersistent
+            ? "Saved! Public package page updated immediately."
+            : "Saved to temporary serverless memory only — connect Vercel Blob in Vercel Dashboard → Storage so public pages receive your uploads permanently."
+        );
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Network error while saving.");
@@ -174,9 +185,30 @@ export default function PackageEditorClient({ slug }: { slug: string }) {
         </div>
       </div>
 
+      {!persistentStorage && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-xs sm:text-sm space-y-1.5">
+          <p className="font-black">
+            ⚠️ Connect Vercel Blob Storage so Admin Uploads Show on Live Public Pages
+          </p>
+          <p className="leading-relaxed">
+            Right now <code className="font-mono bg-amber-100 px-1.5 py-0.5 rounded">BLOB_READ_WRITE_TOKEN</code> is not set in Vercel. Because Vercel runs the Admin API and Public Pages in separate serverless containers, changes saved without Vercel Blob only stay inside temporary <code className="font-mono">/tmp</code> memory and cannot be read by public pages.
+          </p>
+          <p className="font-bold">
+            30-Second Fix: Open Vercel Dashboard → <code className="font-mono">new-tucan-lk-site</code> → Storage → Connect Store → select/create your Vercel Blob store, then click Redeploy.
+          </p>
+        </div>
+      )}
+
       {savedNotice && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold">
-          ✓ {savedNotice}
+        <div
+          className={`p-4 rounded-2xl text-xs sm:text-sm font-bold ${
+            persistentStorage
+              ? "bg-emerald-50 border border-emerald-200 text-emerald-800"
+              : "bg-amber-50 border border-amber-300 text-amber-900"
+          }`}
+        >
+          {persistentStorage ? "✓ " : "⚠️ "}
+          {savedNotice}
         </div>
       )}
       {error && (
