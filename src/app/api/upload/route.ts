@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 import { put } from "@vercel/blob";
-import { readAdminStore, writeAdminStore, type MediaItem } from "@/lib/adminStore";
+import { isBlobConfigured, readAdminStore, writeAdminStore, type MediaItem } from "@/lib/adminStore";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export async function GET() {
   const store = await readAdminStore();
   return NextResponse.json({
     media: store.mediaLibrary,
-    storageMode: process.env.BLOB_READ_WRITE_TOKEN ? "vercel-blob" : "local-hybrid",
+    storageMode: isBlobConfigured() ? "vercel-blob" : "local-hybrid",
   });
 }
 
@@ -35,10 +35,10 @@ export async function POST(request: Request) {
     let uploadedUrl = "";
     const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 
-    if (blobToken) {
+    if (isBlobConfigured()) {
       const blob = await put(`uploads/${uniqueFilename}`, file, {
         access: "public",
-        token: blobToken,
+        ...(blobToken ? { token: blobToken } : {}),
       });
       uploadedUrl = blob.url;
     } else {

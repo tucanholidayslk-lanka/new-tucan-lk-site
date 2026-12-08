@@ -73,19 +73,23 @@ function normalizeState(raw: Partial<AdminStoreState> | null | undefined): Admin
   };
 }
 
+export function isBlobConfigured(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+}
+
 export function isPersistentStorageConfigured(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || !process.env.VERCEL);
+  return Boolean(isBlobConfigured() || !process.env.VERCEL);
 }
 
 export async function readAdminStore(): Promise<AdminStoreState> {
   const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 
-  if (blobToken) {
+  if (isBlobConfigured()) {
     try {
       const { blobs } = await list({
         prefix: "tucan-lk-admin/store-state",
         limit: 100,
-        token: blobToken,
+        ...(blobToken ? { token: blobToken } : {}),
       });
       const sorted = [...blobs].sort(
         (a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime()
@@ -127,16 +131,16 @@ export async function writeAdminStore(nextState: AdminStoreState): Promise<void>
   const serialized = JSON.stringify(normalized, null, 2);
 
   const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
-  if (blobToken) {
+  if (isBlobConfigured()) {
     try {
       const { blobs: existing } = await list({
         prefix: "tucan-lk-admin/store-state",
         limit: 100,
-        token: blobToken,
+        ...(blobToken ? { token: blobToken } : {}),
       });
       const created = await put(BLOB_STATE_KEY, serialized, {
         access: "public",
-        token: blobToken,
+        ...(blobToken ? { token: blobToken } : {}),
         addRandomSuffix: true,
         cacheControlMaxAge: 0,
       });
@@ -144,7 +148,7 @@ export async function writeAdminStore(nextState: AdminStoreState): Promise<void>
         .map((b) => b.url)
         .filter((u) => u && u !== created.url);
       if (staleUrls.length > 0) {
-        await del(staleUrls, { token: blobToken }).catch(() => {});
+        await del(staleUrls, blobToken ? { token: blobToken } : undefined).catch(() => {});
       }
       return;
     } catch (err) {
