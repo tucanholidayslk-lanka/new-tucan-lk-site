@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMergedPackageBySlug } from "@/lib/adminStore";
-import { getBreadcrumbSchema, getFaqSchema, getTouristTripSchema, SITE_URL } from "@/lib/seo";
+import {
+  getBreadcrumbSchema,
+  getFaqSchema,
+  getTouristTripSchema,
+  getTourProductSchema,
+  SITE_URL,
+} from "@/lib/seo";
 import PackageDetailClient from "@/components/PackageDetailClient";
 
 export const dynamic = "force-dynamic";
@@ -49,6 +55,7 @@ export default async function PackagePage({ params }: PageProps) {
     { name: pkg.name, item: `/packages/${pkg.slug}` },
   ]);
   const tripSchema = getTouristTripSchema(pkg);
+  const productSchema = getTourProductSchema(pkg);
   const faqSchema = getFaqSchema(pkg.faqs);
 
   return (
@@ -60,6 +67,10 @@ export default async function PackagePage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(tripSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
       {faqSchema && (
         <script

@@ -161,6 +161,14 @@ export function getFaqSchema(faqs: { question: string; answer: string }[]) {
   };
 }
 
+function toAbsoluteUrl(urlOrPath: string): string {
+  if (!urlOrPath) return `${SITE_URL}/images/hero/maldives.webp`;
+  if (urlOrPath.startsWith("http://") || urlOrPath.startsWith("https://")) {
+    return urlOrPath;
+  }
+  return `${SITE_URL}${urlOrPath.startsWith("/") ? "" : "/"}${urlOrPath}`;
+}
+
 export function getTouristTripSchema(pkg: {
   name: string;
   slug: string;
@@ -173,16 +181,19 @@ export function getTouristTripSchema(pkg: {
   reviewsCount: number;
   itinerary: { day: number | string; title: string; description: string }[];
 }) {
+  const pageUrl = `${SITE_URL}/packages/${pkg.slug}`;
   return {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
+    "@id": `${pageUrl}#trip`,
     name: pkg.name,
     description: pkg.overview,
-    image: pkg.heroImage,
-    url: `${SITE_URL}/packages/${pkg.slug}`,
+    image: toAbsoluteUrl(pkg.heroImage),
+    url: pageUrl,
     touristType: "Sri Lankan Outbound Travellers",
     provider: {
       "@type": "TravelAgency",
+      "@id": `${SITE_URL}/#organization`,
       name: COMPANY_NAME,
       url: SITE_URL,
     },
@@ -196,25 +207,58 @@ export function getTouristTripSchema(pkg: {
         description: stop.description,
       })),
     },
+  };
+}
+
+export function getTourProductSchema(pkg: {
+  name: string;
+  slug: string;
+  overview: string;
+  heroImage: string;
+  numericPriceLkr: number;
+  rating: number;
+  reviewsCount: number;
+}) {
+  const pageUrl = `${SITE_URL}/packages/${pkg.slug}`;
+  const hasValidRating = pkg.rating > 0 && pkg.reviewsCount > 0;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${pageUrl}#product`,
+    name: pkg.name,
+    description: pkg.overview,
+    image: [toAbsoluteUrl(pkg.heroImage)],
+    sku: pkg.slug,
+    url: pageUrl,
+    brand: {
+      "@type": "Brand",
+      name: COMPANY_NAME,
+    },
     offers: {
       "@type": "Offer",
-      url: `${SITE_URL}/packages/${pkg.slug}`,
+      url: pageUrl,
       priceCurrency: "LKR",
       price: pkg.numericPriceLkr.toString(),
       priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
       seller: {
-        "@type": "TravelAgency",
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: COMPANY_NAME,
       },
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: pkg.rating.toString(),
-      reviewCount: pkg.reviewsCount.toString(),
-      bestRating: "5",
-      worstRating: "1",
-    },
+    ...(hasValidRating
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(pkg.rating).toFixed(1),
+            reviewCount: Math.max(1, Math.round(pkg.reviewsCount)).toString(),
+            bestRating: "5",
+            worstRating: "1",
+          },
+        }
+      : {}),
   };
 }
 
@@ -232,7 +276,7 @@ export function getArticleSchema(article: {
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
-    image: article.heroImage,
+    image: toAbsoluteUrl(article.heroImage),
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: {
