@@ -902,6 +902,150 @@ export const destinations: DestinationHub[] = [
       },
     ],
   },
+  {
+    slug: "japan-tours-from-sri-lanka",
+    shortName: "Japan",
+    countryLabel: "Japan",
+    title: "Japan Tour Packages from Sri Lanka (Tokyo, Hakone, Mt. Fuji & Kyoto)",
+    metaTitle: "Japan Tour Packages from Sri Lanka | Tokyo, Fuji & Kyoto in LKR | Tucan Holidays",
+    tagline: "Shinkansen Bullet Trains, Mount Fuji Vistas, Ancient Kyoto Shrines & Tokyo Skylines",
+    seoDescription:
+      "Book 8-day Japan tour packages from Colombo (CMB) in transparent LKR—featuring Tokyo, Hakone & Mount Fuji, Kyoto shrines, 4★ hotels, Shinkansen rail, and full VFS Colombo Japan visa guidance.",
+    targetKeywords: [
+      "Japan tour packages from Sri Lanka",
+      "Tokyo Kyoto tour package price in Sri Lanka",
+      "Japan visa assistance Colombo",
+    ],
+    tier: "long-haul-trending",
+    tierLabel: "Long-Haul & Trending",
+    heroImage:
+      "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?q=80&w=1600&auto=format&fit=crop",
+    flightTimeFromCmb: "9 hrs (Direct CMB → NRT / 1-Stop via SIN/KUL/BKK)",
+    airlinesFromCmb: ["SriLankan Airlines", "Singapore Airlines", "Malaysia Airlines", "ANA"],
+    bestTimeToVisit: "March–May (Cherry Blossom) • October–November (Autumn Foliage) • Dec–Feb (Winter Snow)",
+    currency: "Japanese Yen (JPY)",
+    visaBadge: "Japan Sticker Visa (VFS Colombo Guidance Included)",
+    visaSummaryForSriLankans:
+      "Sri Lankan passport holders apply 4–6 weeks before departure via VFS Colombo. Tucan Holidays prepares your complete Embassy Schedule of Stay (Taizai Yoteihyo), verified hotel/flight vouchers, and cover letter.",
+    startingPriceLkr: "LKR 954,000",
+    numericPriceLkr: 954000,
+    popularCities: ["Tokyo", "Hakone (Mt. Fuji)", "Kyoto", "Nara", "Osaka"],
+    whyVisit: [
+      "Seamless 1-week Golden Route linking Tokyo, Mount Fuji/Hakone, and historic Kyoto by Shinkansen",
+      "World-class safety, cleanliness, and unforgettable spring sakura or autumn koyo landscapes",
+      "Licensed English-speaking local guides plus Halal & vegetarian dining coordination on request",
+      "Backed by Tucan Holidays' Colombo & London Dual-Jurisdiction Desk with full visa dossier prep",
+    ],
+    highlightsGallery: [
+      {
+        title: "Mount Fuji & Lake Ashi, Hakone",
+        tag: "Iconic Vista",
+        image:
+          "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?q=80&w=1200&auto=format&fit=crop",
+        description: "Cruising volcanic Lake Ashi with snow-capped Mount Fuji towering in the distance.",
+      },
+      {
+        title: "Fushimi Inari & Arashiyama, Kyoto",
+        tag: "Cultural Heritage",
+        image:
+          "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1200&auto=format&fit=crop",
+        description: "Walk beneath vermilion torii gates and serene bamboo groves in imperial Kyoto.",
+      },
+      {
+        title: "Shibuya, Asakusa & Ginza, Tokyo",
+        tag: "Modern & Traditional",
+        image:
+          "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1200&auto=format&fit=crop",
+        description: "From centuries-old Senso-ji Temple to neon Shibuya Crossing and Ginza boutiques.",
+      },
+    ],
+    fiveCs: {
+      culture: "Shinto shrines, Kyoto geisha districts, Zen gardens, and traditional matcha tea rooms.",
+      cuisine: "Artisan ramen, fresh sushi, wagyu options, plus pre-arranged Halal & vegetarian meals.",
+      community: "Licensed Japanese local guides and vetted 4★ Shinjuku, Hakone & Kyoto Station stays.",
+      content: "Vermilion torii gates, Shinkansen bullet train views, and Tokyo twilight skylines.",
+      customisation: "Add Tokyo Disneyland/DisneySea, Universal Studios Osaka, or extra Hiroshima nights.",
+    },
+    faqs: [
+      {
+        question: "How early should Sri Lankan passport holders apply for a Japan tourist visa?",
+        answer:
+          "Apply 4 to 6 weeks prior to your CMB departure date. Our Colombo visa desk builds your complete Japan Embassy Schedule of Stay, confirmed hotel vouchers, and document checklist.",
+      },
+    ],
+  },
+  {
+    slug: "china-tours-from-sri-lanka",
+    shortName: "China",
+    countryLabel: "China",
+    title: "China Tour Packages from Sri Lanka (Beijing, Great Wall & Shanghai)",
+    metaTitle: "China Tour Packages from Sri Lanka | Beijing & Shanghai in LKR | Tucan Holidays",
+    tagline: "Imperial Courtyards, the Great Wall, High-Speed Rail & Neon Shanghai Skylines",
+    seoDescription:
+      "Explore 7-day China tour packages from Colombo (CMB) in LKR—covering Beijing's Great Wall, Forbidden City & Temple of Heaven plus Shanghai's Bund & Yu Garden with full China visa guidance.",
+    targetKeywords: [
+      "China tour packages from Sri Lanka",
+      "Beijing Shanghai tour package price in Sri Lanka",
+      "China tourist visa assistance Colombo",
+    ],
+    tier: "long-haul-trending",
+    tierLabel: "Long-Haul & Trending",
+    heroImage:
+      "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1600&auto=format&fit=crop",
+    flightTimeFromCmb: "7–9 hrs (CMB → PEK / PVG via Direct / 1-Stop Hub)",
+    airlinesFromCmb: ["SriLankan Airlines", "China Eastern", "China Southern", "Air China"],
+    bestTimeToVisit: "April–June & September–November (Crisp Skies & Pleasant Temperatures)",
+    currency: "Chinese Yuan Renminbi (CNY)",
+    visaBadge: "China Tourist Visa (Colombo Guidance Included)",
+    visaSummaryForSriLankans:
+      "Sri Lankan ordinary passport holders (6+ months validity) require a Chinese L-Tourist Visa via the Embassy of China in Colombo. Tucan Holidays prepares your invitation/itinerary pack and guides every step.",
+    startingPriceLkr: "LKR 564,000",
+    numericPriceLkr: 564000,
+    popularCities: ["Beijing", "Shanghai", "Xi'an (Optional)", "Guangzhou"],
+    whyVisit: [
+      "Walk along the Mutianyu or Badaling Great Wall and step inside Beijing's imperial Forbidden City",
+      "Experience China's 300+ km/h high-speed rail or domestic hop straight into futuristic Shanghai",
+      "Stroll The Bund's illuminated skyline, Ming-era Yu Garden, and bustling Nanjing Road shopping",
+      "Muslim-friendly Halal & vegetarian dining coordinated smoothly alongside Colombo & London support",
+    ],
+    highlightsGallery: [
+      {
+        title: "Mutianyu & Badaling Great Wall",
+        tag: "World Wonder",
+        image:
+          "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1200&auto=format&fit=crop",
+        description: "Ascend watchtowers winding across dramatic mountain ridges north of Beijing.",
+      },
+      {
+        title: "Forbidden City & Temple of Heaven",
+        tag: "Imperial Heritage",
+        image:
+          "https://images.unsplash.com/photo-1584646098378-0874589d76b1?q=80&w=1200&auto=format&fit=crop",
+        description: "Explore golden-roofed imperial courtyards and centuries-old ceremonial halls.",
+      },
+      {
+        title: "The Bund & Yu Garden, Shanghai",
+        tag: "Neon Skyline",
+        image:
+          "https://images.unsplash.com/photo-1538428494232-9c0d8a3ab403?q=80&w=1200&auto=format&fit=crop",
+        description: "Historic colonial waterfront facing Pudong's futuristic skyscrapers across the Huangpu River.",
+      },
+    ],
+    fiveCs: {
+      culture: "Imperial dynasties in Beijing paired with classical Jiangnan gardens and modern Shanghai.",
+      cuisine: "Authentic Peking duck, dim sum, plus pre-coordinated Muslim-friendly and vegetarian dining.",
+      community: "Experienced English-speaking Chinese guides and vetted 4★ Wangfujing & Nanjing Road stays.",
+      content: "Great Wall ridge panoramas, Temple of Heaven symmetry, and neon Bund night reflections.",
+      customisation: "Extend by 2 nights to Xi'an for the Terracotta Warriors or add Shanghai Disneyland.",
+    },
+    faqs: [
+      {
+        question: "What passport validity is needed for a China tour from Sri Lanka?",
+        answer:
+          "Your Sri Lankan passport should be valid for at least 6 months beyond your return date with at least 2 blank visa pages. Our Colombo desk handles your complete China visa dossier.",
+      },
+    ],
+  },
 ];
 
 export function getDestinationBySlug(slug: string): DestinationHub | undefined {

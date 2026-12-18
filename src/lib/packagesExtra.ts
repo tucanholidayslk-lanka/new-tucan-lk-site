@@ -1009,4 +1009,943 @@ export const packagesExtra: PackageDetail[] = [
       "India snow holiday packages from Sri Lanka",
     ],
   },
+  {
+    slug: "japan-tokyo-hakone-kyoto-8-day-tour",
+    name: "Japan 8-Day Tokyo, Hakone & Kyoto Discovery",
+    metaTitle:
+      "Japan 8-Day Tour Package from Sri Lanka (Tokyo, Hakone & Kyoto) | LKR 954,000 | Tucan Holidays",
+    tagline:
+      "Tokyo, Hakone & Kyoto in One Seamless Week · 4★ City Hotels, Shinkansen Rail & Japan Visa Guidance",
+    destinationSlug: "japan-tours-from-sri-lanka",
+    destinationName: "Japan",
+    duration: "8 Days / 7 Nights",
+    startingPriceLkr: "LKR 954,000",
+    numericPriceLkr: 954000,
+    lkrBracket: "above-400k",
+    depositLkr: "LKR 150,000 pp",
+    rating: 4.9,
+    reviewsCount: 94,
+    hotelCategory: "4★ Shinjuku/Ginza, Hakone Ryokan & Kyoto Station Hotels",
+    boardBasis: "Daily Breakfast",
+    cmbFlightSummary: "CMB Departures (1-Stop / Seasonal Charters to Tokyo / Osaka)",
+    visaBadge: "Japan Visa File & Guidance Included",
+    trustBadges: [
+      "Colombo & London Dual-Jurisdiction Desk",
+      "Complete VFS Colombo Japan Visa File & Schedule of Stay",
+      "Shinkansen Bullet Rail Leg & Licensed Local Guides",
+    ],
+    styles: [
+      "fixed-departure-group-tours",
+      "tailor-made-private-holidays",
+      "overseas-honeymoon-packages",
+      "family-and-kids-holidays",
+    ],
+    isFeatured: true,
+    heroImage:
+      "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?q=80&w=1600&auto=format&fit=crop",
+    galleryImages: [
+      {
+        url: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1400&auto=format&fit=crop",
+        location: "Tokyo, Japan",
+        caption: "Shibuya Crossing & Asakusa Senso-ji Heritage",
+        description:
+          "Experience electric Tokyo intersections alongside centuries-old temple gates and lantern-lit lanes.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?q=80&w=1400&auto=format&fit=crop",
+        location: "Hakone & Mt. Fuji",
+        caption: "Mount Fuji & Lake Ashi Scenic Views",
+        description:
+          "Cruise volcanic Lake Ashi and take in iconic snow-capped Mount Fuji panoramas in Hakone.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1400&auto=format&fit=crop",
+        location: "Kyoto, Japan",
+        caption: "Fushimi Inari Torii Gates & Arashiyama Bamboo",
+        description:
+          "Wander Kyoto's vermilion shrine pathways, bamboo groves, and historic wooden tea-house quarters.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?q=80&w=1400&auto=format&fit=crop",
+        location: "Shinkansen Bullet Rail",
+        caption: "Iconic Shinkansen Bullet Train Journey",
+        description:
+          "Glide effortlessly between regions at 300 km/h on Japan's legendary punctual bullet rail network.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=1400&auto=format&fit=crop",
+        location: "Ginza & Akihabara",
+        caption: "Ginza Boutiques & Akihabara Tech Retail",
+        description:
+          "Shop luxury department stores in Ginza and explore Japan's famous electronics and pop-culture district.",
+      },
+    ],
+    overview:
+      "Experience Tokyo, Hakone, and Kyoto in one seamless week from Colombo (CMB). Quoted transparently in LKR per person (twin/double share), this 7-night / 8-day Japan itinerary pairs 4★ city hotels and a Hakone mountain stay with iconic Shinkansen bullet rail travel, licensed local guides, and complete Japan visa file preparation backed by Tucan's Colombo & London Dual-Jurisdiction Desk.",
+    highlights: [
+      "Return CMB flights (1-stop / seasonal charters) + airport & Shinkansen bullet rail transfers",
+      "7 nights across 4★ Shinjuku/Ginza (Tokyo), 4★ Hakone Ryokan/Resort & 4★ Kyoto Station hotels",
+      "Guided sightseeing in Shibuya, Asakusa, Mount Fuji/Lake Ashi, Fushimi Inari, Arashiyama & Nara/Osaka",
+      "Complete Japan tourist visa file, Schedule of Stay & VFS Colombo guidance included",
+      "Daily breakfast plus Halal & vegetarian dining coordination on request",
+    ],
+    fiveCs: {
+      culture: "Sacred Shinto shrines, serene Zen gardens, and traditional Kyoto tea rooms.",
+      cuisine: "Authentic ramen, fresh sushi, and wagyu options, with Halal & vegetarian dining arranged on request.",
+      community: "Guided by licensed Japanese local specialists and supported by our Colombo & London desks.",
+      content: "Vermilion Fushimi Inari torii gates, Mount Fuji lake reflections, and neon Tokyo skylines.",
+      customisation: "Easily add Tokyo Disneyland/DisneySea or extend with extra nights in Osaka.",
+    },
+    itinerary: [
+      {
+        day: "1-3",
+        title: "Tokyo Heritage, Shibuya, Asakusa, Ginza & Akihabara",
+        location: "Colombo (CMB) → Tokyo",
+        mealsIncluded: "Daily Breakfast",
+        description:
+          "Fly from Colombo to Tokyo and check into your central 4★ Shinjuku or Ginza hotel. Explore Asakusa's Senso-ji Temple, Shibuya Crossing, Meiji Shrine, and world-class shopping in Ginza and Akihabara with your licensed local guide.",
+        hotel: "4★ Shinjuku / Ginza City Hotel (3 Nights)",
+      },
+      {
+        day: 4,
+        title: "Hakone, Mount Fuji Views & Lake Ashi Cruise",
+        location: "Tokyo → Hakone",
+        mealsIncluded: "Breakfast",
+        description:
+          "Journey to the scenic Hakone highlands for panoramic Mount Fuji views, Lake Ashi sightseeing, and a relaxing overnight stay at a 4★ ryokan or mountain resort.",
+        hotel: "4★ Hakone Ryokan / Mountain Resort (1 Night)",
+      },
+      {
+        day: "5-7",
+        title: "Shinkansen to Kyoto, Fushimi Inari, Arashiyama & Nara/Osaka Excursion",
+        location: "Hakone → Kyoto / Nara / Osaka",
+        mealsIncluded: "Daily Breakfast",
+        description:
+          "Board the iconic Shinkansen bullet train to Kyoto. Discover Fushimi Inari's thousands of torii gates, Arashiyama Bamboo Grove, historic Gion, and a curated day excursion to Nara or vibrant Osaka.",
+        hotel: "4★ Kyoto Station Hotel (3 Nights)",
+      },
+      {
+        day: 8,
+        title: "Airport Transfer & Return Flight to Colombo (CMB)",
+        location: "Kyoto / Osaka → Colombo (CMB)",
+        mealsIncluded: "Breakfast",
+        description:
+          "Enjoy a final Japanese breakfast before your scheduled airport transfer for your return flight to Bandaranaike International Airport (CMB).",
+        hotel: "Return Flight to Colombo (CMB)",
+      },
+    ],
+    inclusions: [
+      "Return international flights departing Colombo (CMB) (1-stop / seasonal charters)",
+      "7 nights 4★ city hotels & Hakone Ryokan/Resort stay with daily breakfast",
+      "Japan visa file preparation, Schedule of Stay & VFS Colombo guidance",
+      "Guided sightseeing in Tokyo, Hakone, Kyoto & Nara/Osaka excursion",
+      "Airport transfers and Shinkansen bullet rail leg",
+    ],
+    exclusions: [
+      "Optional theme park passes (Tokyo Disneyland, DisneySea, Universal Studios Japan)",
+      "International entry/exit taxes if collected separately",
+      "Personal dining (lunches/dinners), shopping & travel insurance",
+    ],
+    faqs: [
+      {
+        question: "When should Sri Lankan passport holders apply for the Japan visa?",
+        answer:
+          "We recommend applying 4–6 weeks before your departure date. Tucan Holidays' Colombo desk prepares your full Japan visa file, verified hotel bookings, and day-by-day Schedule of Stay.",
+      },
+      {
+        question: "How can I settle the LKR 954,000 package price?",
+        answer:
+          "You can settle conveniently in Sri Lankan Rupees (LKR) via bank transfer or credit/debit card at our Colombo desk, locking in your seats and hotels with a deposit.",
+      },
+      {
+        question: "Are Halal and vegetarian meals available in Tokyo and Kyoto?",
+        answer:
+          "Yes! Let us know at booking and our team coordinates Halal-certified ramen/wagyu restaurants and vegetarian dining options throughout Tokyo, Hakone, and Kyoto.",
+      },
+    ],
+    targetKeywords: [
+      "Japan tour packages from Sri Lanka",
+      "8 day Japan tour from Colombo in LKR",
+      "Tokyo Hakone Kyoto package Sri Lanka",
+    ],
+  },
+  {
+    slug: "china-beijing-shanghai-7-day-tour",
+    name: "China 7-Day Beijing & Shanghai Imperial to Neon Tour",
+    metaTitle:
+      "China 7-Day Tour Package from Sri Lanka (Beijing & Shanghai) | LKR 564,000 | Tucan Holidays",
+    tagline:
+      "Imperial Courtyards to Neon Skylines · Great Wall, Forbidden City, The Bund & High-Speed Rail",
+    destinationSlug: "china-tours-from-sri-lanka",
+    destinationName: "China",
+    duration: "7 Days / 6 Nights",
+    startingPriceLkr: "LKR 564,000",
+    numericPriceLkr: 564000,
+    lkrBracket: "above-400k",
+    depositLkr: "LKR 100,000 pp",
+    rating: 4.8,
+    reviewsCount: 82,
+    hotelCategory: "4★ Wangfujing/CBD (Beijing) & Nanjing Road (Shanghai)",
+    boardBasis: "Daily Breakfast & Select Lunches",
+    cmbFlightSummary: "CMB Departures to Beijing (PEK) / Return from Shanghai (PVG)",
+    visaBadge: "China Visa Guidance Included",
+    trustBadges: [
+      "Colombo & London Dual-Jurisdiction Desk",
+      "China Visa Processing Support & Document Review",
+      "High-Speed Rail / Domestic Hop Between Beijing & Shanghai",
+    ],
+    styles: [
+      "fixed-departure-group-tours",
+      "tailor-made-private-holidays",
+      "family-and-kids-holidays",
+      "corporate-mice-and-incentive-travel",
+    ],
+    isFeatured: true,
+    heroImage:
+      "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1600&auto=format&fit=crop",
+    galleryImages: [
+      {
+        url: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1400&auto=format&fit=crop",
+        location: "Beijing, China",
+        caption: "Mutianyu / Badaling Great Wall of China",
+        description:
+          "Walk along the legendary Great Wall watchtowers stretching across scenic northern mountain ridges.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1584646098378-0874589d76b1?q=80&w=1400&auto=format&fit=crop",
+        location: "Central Beijing",
+        caption: "Forbidden City & Tiananmen Square",
+        description:
+          "Step through grand imperial gates into the sprawling courtyards of China's Ming and Qing emperors.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?q=80&w=1400&auto=format&fit=crop",
+        location: "Beijing Heritage",
+        caption: "Temple of Heaven Ceremonial Grounds",
+        description:
+          "Admire the iconic circular Hall of Prayer for Good Harvests surrounded by peaceful ancient cypress parks.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1538428494232-9c0d8a3ab403?q=80&w=1400&auto=format&fit=crop",
+        location: "Shanghai, China",
+        caption: "The Bund Waterfront & Yu Garden",
+        description:
+          "Contrast classical Ming-era pavilions at Yu Garden with Pudong's dazzling futuristic skyline along The Bund.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?q=80&w=1400&auto=format&fit=crop",
+        location: "Beijing → Shanghai",
+        caption: "High-Speed Rail or Domestic Flight Transfer",
+        description:
+          "Connect China's historic capital and modern financial powerhouse seamlessly in comfort.",
+      },
+    ],
+    overview:
+      "Journey from imperial courtyards to neon skylines on this 6-night / 7-day Beijing & Shanghai tour from Colombo (CMB). Staying in central 4★ hotels near Wangfujing and Nanjing Road, you'll experience the Great Wall, Forbidden City, Temple of Heaven, high-speed rail or domestic transfer, and Shanghai's Bund & Yu Garden—with full China visa guidance and Colombo & London support.",
+    highlights: [
+      "Return flights departing Colombo (CMB) plus Beijing → Shanghai high-speed rail or domestic hop",
+      "6 nights in 4★ central hotels (Wangfujing/CBD Beijing & Nanjing Road Shanghai)",
+      "Guided visits to the Great Wall, Forbidden City, Tiananmen Square, Temple of Heaven, The Bund & Yu Garden",
+      "Daily breakfast & select lunches with Muslim-friendly and vegetarian dining coordination",
+      "Full China tourist visa processing support from Tucan's Colombo Desk",
+    ],
+    fiveCs: {
+      culture: "Explore imperial Beijing palaces, Temple of Heaven traditions, and classical Shanghai gardens.",
+      cuisine: "Savour Peking duck and dim sum alternatives, with Muslim-friendly Halal & vegetarian options coordinated.",
+      community: "Travel with vetted local English-speaking Chinese guides and reliable private transfers.",
+      content: "Capture sweeping Great Wall vistas, golden imperial roofs, and illuminated Bund skyline panoramas.",
+      customisation: "Easily add a 2-night Xi'an Terracotta Warriors extension or Shanghai Disneyland day.",
+    },
+    itinerary: [
+      {
+        day: "1-3",
+        title: "Beijing: Great Wall, Forbidden City, Tiananmen & Temple of Heaven",
+        location: "Colombo (CMB) → Beijing",
+        mealsIncluded: "Daily Breakfast & Select Lunches",
+        description:
+          "Arrive in Beijing and check into your 4★ Wangfujing/CBD hotel. Spend two full guided days exploring the Mutianyu/Badaling Great Wall, Tiananmen Square, the imperial Forbidden City, and the Temple of Heaven.",
+        hotel: "4★ Wangfujing / CBD Hotel, Beijing (3 Nights)",
+      },
+      {
+        day: 4,
+        title: "High-Speed Rail / Domestic Hop to Shanghai",
+        location: "Beijing → Shanghai",
+        mealsIncluded: "Breakfast",
+        description:
+          "Transfer from Beijing to vibrant Shanghai via China's sleek high-speed bullet rail or domestic flight. Check into your 4★ Nanjing Road hotel and enjoy evening strolls along the neon shopping avenue.",
+        hotel: "4★ Nanjing Road Hotel, Shanghai (3 Nights)",
+      },
+      {
+        day: "5-6",
+        title: "Shanghai Waterfront: The Bund, Yu Garden & Modern Skylines",
+        location: "Shanghai",
+        mealsIncluded: "Daily Breakfast & Select Lunch",
+        description:
+          "Explore historic Yu Garden, the lively Old City Bazaar, The Bund waterfront promenade, and Pudong skyline viewpoints, with free time for silk, jade, and Nanjing Road retail.",
+        hotel: "4★ Nanjing Road Hotel, Shanghai",
+      },
+      {
+        day: 7,
+        title: "Shanghai Airport Transfer & Return Flight to Colombo (CMB)",
+        location: "Shanghai → Colombo (CMB)",
+        mealsIncluded: "Breakfast",
+        description:
+          "After breakfast, transfer comfortably to Shanghai airport for your return flight home to Colombo (CMB).",
+        hotel: "Return Flight to Colombo (CMB)",
+      },
+    ],
+    inclusions: [
+      "Return international flights from Colombo (CMB) + Beijing–Shanghai high-speed rail or domestic flight",
+      "6 nights 4★ central hotels (3N Beijing + 3N Shanghai) with daily breakfast & select lunches",
+      "China tourist visa processing support & documentation checklist",
+      "Guided sightseeing covering Great Wall, Forbidden City, Temple of Heaven, The Bund & Yu Garden",
+      "All airport and intercity transfers",
+    ],
+    exclusions: [
+      "Optional evening acrobatics / cultural shows",
+      "Guide & driver tips, personal shopping & travel insurance",
+    ],
+    faqs: [
+      {
+        question: "What passport validity is required for the China tour?",
+        answer:
+          "Your Sri Lankan passport must have at least 6 months validity remaining beyond your return date and at least 2 blank pages for the Chinese visa.",
+      },
+      {
+        question: "Can I lock in the LKR 564,000 rate with a deposit?",
+        answer:
+          "Yes! Lock in your flight seats and 4★ hotel rooms with an LKR deposit at our Colombo desk, with the balance settled in LKR before departure.",
+      },
+      {
+        question: "Are Muslim-friendly Halal and vegetarian meals available in Beijing and Shanghai?",
+        answer:
+          "Absolutely. Both Beijing and Shanghai have renowned Halal Muslim restaurants and vegetarian dining options, which our guides coordinate seamlessly upon request.",
+      },
+    ],
+    targetKeywords: [
+      "China tour packages from Sri Lanka",
+      "Beijing Shanghai 7 day tour LKR",
+      "Great Wall tour from Colombo",
+    ],
+  },
+  {
+    slug: "turkey-istanbul-bosphorus-6-day-tour",
+    name: "Turkey 6-Day Bosphorus Nights & Anatolian Icons",
+    metaTitle:
+      "Turkey 6-Day Tour Package from Sri Lanka | From LKR 619,000 (AMEX/VISA/FriMi) | Tucan Holidays",
+    tagline:
+      "Bosphorus Nights & Anatolian Icons · 4★ Stays, Turkey Visa Support & AMEX / VISA / FriMi Installments",
+    destinationSlug: "azerbaijan-turkey-tours-from-sri-lanka",
+    destinationName: "Turkey",
+    duration: "6 Days / 5 Nights",
+    startingPriceLkr: "LKR 619,000",
+    numericPriceLkr: 619000,
+    lkrBracket: "above-400k",
+    depositLkr: "LKR 100,000 pp",
+    rating: 4.9,
+    reviewsCount: 126,
+    hotelCategory: "4★ Sultanahmet / Taksim & Anatolian Loop Stays",
+    boardBasis: "Daily Breakfast",
+    cmbFlightSummary: "CMB Departures to Istanbul (IST) with Transfers",
+    visaBadge: "Turkey e-Visa / Sticker Visa Support Included",
+    trustBadges: [
+      "Flexible Installments: AMEX, VISA & FriMi Available",
+      "Halal-by-Default Authentic Turkish Cuisine",
+      "Colombo & London Dual-Jurisdiction Support",
+    ],
+    styles: [
+      "fixed-departure-group-tours",
+      "tailor-made-private-holidays",
+      "overseas-honeymoon-packages",
+      "family-and-kids-holidays",
+    ],
+    isFeatured: true,
+    heroImage:
+      "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1600&auto=format&fit=crop",
+    galleryImages: [
+      {
+        url: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1400&auto=format&fit=crop",
+        location: "Sultanahmet, Istanbul",
+        caption: "Sultanahmet & Hagia Sophia Historic Quarter",
+        description:
+          "Stand between Ottoman domes and Byzantine minarets in Istanbul's iconic old-city square.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=1400&auto=format&fit=crop",
+        location: "Old City, Istanbul",
+        caption: "Grand Bazaar & Spice Market",
+        description:
+          "Browse mosaic lanterns, Turkish delight, saffron spices, and handcrafted leather in historic vaulted alleys.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1527838832700-5059252407fa?q=80&w=1400&auto=format&fit=crop",
+        location: "Bosphorus Strait",
+        caption: "Scenic Bosphorus Cruise Between Europe & Asia",
+        description:
+          "Sail past waterfront Ottoman palaces, marble mansions, and glowing bridges linking two continents.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?q=80&w=1400&auto=format&fit=crop",
+        location: "Cappadocia / Pamukkale",
+        caption: "Cappadocia Fairy Chimneys / Pamukkale Option",
+        description:
+          "Extend into surreal Anatolian rock valleys and optional sunrise hot-air balloon flights.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1400&auto=format&fit=crop",
+        location: "Galata, Istanbul",
+        caption: "Galata Rooftop Sunsets & Turkish Tea",
+        description:
+          "Watch golden-hour light wash over the Golden Horn from charming rooftop cafes near Galata Tower.",
+      },
+    ],
+    overview:
+      "Discover Bosphorus nights and Anatolian icons on this 5-night / 6-day Turkey holiday from Colombo (CMB). Starting from LKR 619,000 per person—with convenient AMEX, VISA, and FriMi installment plans—this escape blends 4★ Sultanahmet/Taksim stays, a Bosphorus cruise, Grand Bazaar shopping, and an Anatolian/Cappadocia loop with complete Turkey visa assistance.",
+    highlights: [
+      "Return flights departing Colombo (CMB) with airport & sightseeing transfers",
+      "5 nights in vetted 4★ Istanbul (Sultanahmet/Taksim) & coastal/Cappadocia loop hotels with daily breakfast",
+      "Sultanahmet, Hagia Sophia exteriors, Grand Bazaar, Spice Market, Bosphorus Cruise & Galata views",
+      "Flexible Sri Lankan installment plans via AMEX, VISA & FriMi",
+      "Full Turkey e-Visa / sticker visa eligibility check & filing support from Colombo",
+    ],
+    fiveCs: {
+      culture: "Ottoman mosques, bustling spice bazaars, and cross-continental heritage where Europe meets Asia.",
+      cuisine: "Halal-by-default sizzling kebabs, fresh meze platters, pomegranate juice, and pistachio baklava.",
+      community: "Trusted Turkish local guides, vetted boutique 4★ hotels, and 24/7 Colombo concierge.",
+      content: "Golden-hour Galata rooftops, Bosphorus boat panoramas, and Cappadocia sunrise vistas.",
+      customisation: "Add a sunrise hot-air balloon ride in Cappadocia or a Pamukkale thermal terrace loop.",
+    },
+    itinerary: [
+      {
+        day: "1-3",
+        title: "Istanbul Old City, Grand Bazaar, Spice Market & Bosphorus Cruise",
+        location: "Colombo (CMB) → Istanbul",
+        mealsIncluded: "Daily Breakfast",
+        description:
+          "Arrive in Istanbul and check into your 4★ Sultanahmet or Taksim hotel. Explore Sultanahmet Square, Hagia Sophia exteriors, the Grand Bazaar, Spice Market, Galata sunset rooftops, and sail along the Bosphorus Strait.",
+        hotel: "4★ Sultanahmet / Taksim Hotel, Istanbul (3 Nights)",
+      },
+      {
+        day: "4-5",
+        title: "Coastal / Cappadocia Loop or Extended Istanbul Discovery",
+        location: "Istanbul / Cappadocia or Coastal Loop",
+        mealsIncluded: "Daily Breakfast",
+        description:
+          "Continue on your chosen Anatolian loop (Cappadocia valleys / Pamukkale option) or deeper Istanbul palace & Asian-side discovery, with optional sunrise hot-air ballooning.",
+        hotel: "4★ Regional / Istanbul Hotel (2 Nights)",
+      },
+      {
+        day: 6,
+        title: "Airport Transfer & Return Flight to Colombo (CMB)",
+        location: "Istanbul → Colombo (CMB)",
+        mealsIncluded: "Breakfast",
+        description:
+          "Enjoy a traditional Turkish breakfast before transferring to the airport for your flight back to Colombo (CMB).",
+        hotel: "Return Flight to Colombo (CMB)",
+      },
+    ],
+    inclusions: [
+      "Return flights from Colombo (CMB) & all airport/tour transfers",
+      "5 nights 4★ hotel accommodation with daily breakfast",
+      "Guided Istanbul Old City tour, Grand Bazaar, Spice Market & Bosphorus Cruise",
+      "Turkey e-Visa / sticker visa guidance & filing support from Colombo",
+    ],
+    exclusions: [
+      "Optional Cappadocia hot-air balloon flight",
+      "Optional paid museum entrance tickets, lunches/dinners & personal extras",
+    ],
+    faqs: [
+      {
+        question: "Can I pay for this Turkey tour in installments using AMEX, VISA, or FriMi?",
+        answer:
+          "Yes! Eligible Sri Lankan AMEX, VISA credit card, and FriMi installment plans are available through our Colombo desk—ask our team for current 0% or flexible tenure terms.",
+      },
+      {
+        question: "How does the Turkey visa work for Sri Lankan passport holders?",
+        answer:
+          "Sri Lankan citizens holding a valid US, UK, Schengen, or Ireland visa qualify for a fast online Turkey e-Visa; otherwise our Colombo desk guides your Turkish Embassy sticker visa application smoothly.",
+      },
+      {
+        question: "Is Halal food easy to find in Turkey?",
+        answer:
+          "Yes—dining across Istanbul and Cappadocia is Halal by default, with plenty of vegetarian meze and grilled options too.",
+      },
+    ],
+    targetKeywords: [
+      "Turkey tour packages from Sri Lanka",
+      "Istanbul Cappadocia tour from Colombo LKR",
+      "Turkey holiday installment plans Sri Lanka",
+    ],
+  },
+  {
+    slug: "malaysia-kuala-lumpur-genting-4-day-sprint",
+    name: "Malaysia 4-Day Direct CMB–KUL City & Highland Sprint",
+    metaTitle:
+      "Malaysia 4-Day Tour Package from Colombo | From LKR 214,000 (AMEX/VISA/FriMi) | Tucan Holidays",
+    tagline:
+      "Direct CMB–KUL City & Highland Sprint · Petronas Towers, Batu Caves, Genting & AMEX / VISA / FriMi Splits",
+    destinationSlug: "malaysia-tours-from-sri-lanka",
+    destinationName: "Malaysia",
+    duration: "4 Days / 3 Nights",
+    startingPriceLkr: "LKR 214,000",
+    numericPriceLkr: 214000,
+    lkrBracket: "150k-250k",
+    depositLkr: "LKR 35,000 pp",
+    rating: 4.9,
+    reviewsCount: 164,
+    hotelCategory: "3★/4★ Central Bukit Bintang Hotel",
+    boardBasis: "Daily Breakfast",
+    cmbFlightSummary: "Direct Colombo (CMB) – Kuala Lumpur (KUL)",
+    visaBadge: "MDAC & Malaysia Entry Guidance Included",
+    trustBadges: [
+      "Flexible Installments: AMEX, VISA & FriMi Available",
+      "Direct 3.5-Hour CMB–KUL Flights & Central Bukit Bintang Stay",
+      "Easy 100% Halal & Vegetarian Dining Everywhere",
+    ],
+    styles: [
+      "fixed-departure-group-tours",
+      "family-and-kids-holidays",
+      "tailor-made-private-holidays",
+    ],
+    isFeatured: true,
+    heroImage:
+      "https://images.unsplash.com/photo-1597148543182-830ef7bbb904?q=80&w=1600&auto=format&fit=crop",
+    galleryImages: [
+      {
+        url: "https://images.unsplash.com/photo-1597148543182-830ef7bbb904?q=80&w=1200&auto=format&fit=crop",
+        location: "KLCC, Kuala Lumpur",
+        caption: "Petronas Twin Towers & KLCC Skyline",
+        description:
+          "Capture iconic photo stops beneath the shimmering Petronas Twin Towers and landscaped KLCC Park.",
+      },
+      {
+        url: "/images/packages/kuala-lumpur-genting/gallery-4.webp",
+        location: "Selangor, Malaysia",
+        caption: "Batu Caves Golden Statue & Rainbow Steps",
+        description:
+          "Climb the vibrant 272 rainbow steps into dramatic limestone cathedral caves just outside KL.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
+        location: "Genting Highlands",
+        caption: "Genting Highlands Cable Car & Cool Mountain Air",
+        description:
+          "Soar above rainforest canopies on the Awana SkyWay gondola to Genting's misty mountain peak.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=1200&auto=format&fit=crop",
+        location: "Bukit Bintang, KL",
+        caption: "Bukit Bintang Shopping & Street Food",
+        description:
+          "Explore Pavilion KL, Berjaya Times Square, and buzzing evening dining right outside your hotel.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop",
+        location: "Historic Kuala Lumpur",
+        caption: "Merdeka Square & Colonial Heritage",
+        description:
+          "Stroll past Moorish-style Sultan Abdul Samad Building and KL's historic independence square.",
+      },
+    ],
+    overview:
+      "Ideal for long weekends, quick family breaks, and shopping sprints, this 3-night / 4-day Direct CMB–KUL getaway packs Kuala Lumpur's skyline, Batu Caves, Genting Highlands cable car, and Bukit Bintang retail into one effortless LKR deal—with AMEX, VISA, and FriMi installment options.",
+    highlights: [
+      "Direct return Colombo (CMB) – Kuala Lumpur (KUL) flights with airport transfers",
+      "3 nights in a central 3★/4★ Bukit Bintang hotel with daily breakfast",
+      "Guided Batu Caves, Genting Highlands cable car, Petronas Towers & Merdeka Square sightseeing",
+      "AMEX, VISA & FriMi installment splits available",
+      "MDAC & Malaysia entry guidance handled by our Colombo desk",
+    ],
+    fiveCs: {
+      culture: "Malay, Chinese, and Indian-Tamil heritage from Batu Caves to Merdeka Square.",
+      cuisine: "Sizzling nasi lemak, chicken satay, and abundant Indian-Muslim Halal & vegetarian restaurants.",
+      community: "Friendly local Malaysian driver-guides and centrally vetted Bukit Bintang stays.",
+      content: "Petronas Twin Towers twilight shots, Batu Caves rainbow steps, and misty Genting gondolas.",
+      customisation: "Add a full day at Sunway Lagoon Theme Park or extend 2 nights to Langkawi beach.",
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: "Direct CMB–KUL Flight & Bukit Bintang Check-In",
+        location: "Colombo (CMB) → Kuala Lumpur (KUL)",
+        mealsIncluded: "In-flight",
+        description:
+          "Fly direct from Colombo to Kuala Lumpur, meet your private transfer, and check into your central Bukit Bintang hotel with free evening time for Pavilion KL or Jalan Alor.",
+        hotel: "3★/4★ Central Bukit Bintang Hotel (3 Nights)",
+      },
+      {
+        day: 2,
+        title: "Batu Caves & Genting Highlands Cable Car Excursion",
+        location: "Kuala Lumpur → Batu Caves → Genting → KL",
+        mealsIncluded: "Breakfast",
+        description:
+          "Visit the colourful 272 steps of Batu Caves before ascending by Awana SkyWay gondola into cool Genting Highlands for outlet shopping, indoor attractions, and mountain views.",
+        hotel: "3★/4★ Central Bukit Bintang Hotel",
+      },
+      {
+        day: 3,
+        title: "KL Heritage, Petronas Towers, Merdeka Square & Shopping Malls",
+        location: "Kuala Lumpur",
+        mealsIncluded: "Breakfast",
+        description:
+          "Enjoy a guided KL city tour covering Petronas Twin Towers photo stop, Merdeka Square, and King's Palace, followed by afternoon retail therapy at Suria KLCC and Bukit Bintang.",
+        hotel: "3★/4★ Central Bukit Bintang Hotel",
+      },
+      {
+        day: 4,
+        title: "KLIA Airport Transfer & Return Flight to Colombo (CMB)",
+        location: "Kuala Lumpur (KUL) → Colombo (CMB)",
+        mealsIncluded: "Breakfast",
+        description:
+          "Check out after breakfast and transfer smoothly to KLIA for your direct flight back to Colombo.",
+        hotel: "Return Flight to Colombo (CMB)",
+      },
+    ],
+    inclusions: [
+      "Direct return Colombo (CMB) – Kuala Lumpur (KUL) flights",
+      "3 nights 3★/4★ central Bukit Bintang accommodation with daily breakfast",
+      "Guided Batu Caves, Genting Highlands & Kuala Lumpur city tours with transfers",
+      "MDAC & Malaysia visa/entry guidance",
+    ],
+    exclusions: [
+      "Optional theme park tickets (Genting SkyWorlds / Sunway Lagoon)",
+      "Malaysia Tourism Tax (~MYR 10/room/night if collected at hotel check-in)",
+      "Personal spending, lunches/dinners & travel insurance",
+    ],
+    faqs: [
+      {
+        question: "Can I book this 4-day Malaysia sprint on short notice?",
+        answer:
+          "Yes! With multiple daily direct CMB–KUL flights, our Colombo desk checks live seat availability and fast-tracks your MDAC / e-Visa requirements.",
+      },
+      {
+        question: "Are AMEX, VISA, and FriMi installments available?",
+        answer:
+          "Yes—you can split your LKR 214,000 package across eligible AMEX, VISA, and FriMi installment plans.",
+      },
+      {
+        question: "Are Halal and vegetarian meals easy to find near the hotel?",
+        answer:
+          "Very easy! Bukit Bintang is packed with 100% Halal Malaysian, Middle Eastern, and South Indian vegetarian restaurants within walking distance.",
+      },
+    ],
+    targetKeywords: [
+      "Malaysia 4 day tour package from Sri Lanka",
+      "Kuala Lumpur Genting package LKR 214000",
+      "Malaysia tour AMEX FriMi installments Sri Lanka",
+    ],
+  },
+  {
+    slug: "maldives-4-day-lagoon-water-villa-escape",
+    name: "Maldives 4-Day Lagoon Escapes & Water-Villa Getaway",
+    metaTitle:
+      "Maldives 4-Day Tour Package from Colombo | From LKR 288,000 (AMEX/VISA/FriMi) | Tucan Holidays",
+    tagline:
+      "Lagoon Escapes & Water-Villa Upgrades · Visa-Free CMB–MLE, Tours Included & AMEX / VISA / FriMi Splits",
+    destinationSlug: "maldives-holidays-from-sri-lanka",
+    destinationName: "Maldives",
+    duration: "4 Days / 3 Nights",
+    startingPriceLkr: "LKR 288,000",
+    numericPriceLkr: 288000,
+    lkrBracket: "250k-400k",
+    depositLkr: "LKR 50,000 pp",
+    rating: 4.9,
+    reviewsCount: 192,
+    hotelCategory: "Beachfront Resort Rooms or Overwater Villa Upgrades",
+    boardBasis: "Daily Breakfast / Half Board (All-Inclusive Upgrade Available)",
+    cmbFlightSummary: "Direct 75-Min Colombo (CMB) – Malé (MLE) + Speedboat Transfers",
+    visaBadge: "Free 30-Day Visa on Arrival for Sri Lankans",
+    trustBadges: [
+      "Flexible Installments: AMEX, VISA & FriMi Available",
+      "Zero Visa Hassle — Free 30-Day VoA at Malé",
+      "Snorkelling, Sandbank & Sunset Dolphin Cruise Included",
+    ],
+    styles: [
+      "overseas-honeymoon-packages",
+      "tailor-made-private-holidays",
+      "family-and-kids-holidays",
+    ],
+    isFeatured: true,
+    heroImage: "/images/hero/maldives.webp",
+    galleryImages: [
+      {
+        url: "/images/hero/maldives.webp",
+        location: "Maldives Atolls",
+        caption: "Overwater Villa Decks & Sunset Lagoons",
+        description:
+          "Wake up above crystal-clear turquoise water with direct lagoon access and sunset deck views.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1200&auto=format&fit=crop",
+        location: "Private Sandbank",
+        caption: "Turquoise Sandbanks & Powder-White Beaches",
+        description:
+          "Step onto secluded mid-ocean sandbanks ringed by glowing shallow coral reefs.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1200&auto=format&fit=crop",
+        location: "Coral House Reef",
+        caption: "Guided Coral Reef Snorkelling Excursion",
+        description:
+          "Swim alongside tropical reef fish, turtles, and vibrant coral gardens in warm Indian Ocean waters.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?q=80&w=1200&auto=format&fit=crop",
+        location: "Indian Ocean Sunset",
+        caption: "Sunset Dolphin Cruise Across the Atoll",
+        description:
+          "Sail out at golden hour to spot playful spinner dolphins silhouetted against a Maldivian sunset.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?q=80&w=1200&auto=format&fit=crop",
+        location: "Malé & Local Islands",
+        caption: "Malé Local Island Culture & Crafts",
+        description:
+          "Experience warm Maldivian island hospitality, harbour life, and local artisan markets.",
+      },
+    ],
+    overview:
+      "Only 75 minutes from Colombo with free 30-day Visa on Arrival, this 3-night / 4-day Maldives escape starts from LKR 288,000 per person with AMEX, VISA, and FriMi installment options. Choose between breezy beachfront rooms or upgrade to an iconic overwater villa—with return CMB–MLE flights, transfers, sandbank snorkelling, and a sunset dolphin cruise already included.",
+    highlights: [
+      "Return 75-minute CMB–MLE flights plus Velana Airport speedboat transfers",
+      "3 nights in beachfront resort rooms with optional overwater villa upgrade",
+      "Included excursions: turquoise sandbank trip, coral reef snorkelling & sunset dolphin cruise",
+      "Free 30-day Visa on Arrival for Sri Lankan passports (IMUGA declaration assisted)",
+      "AMEX, VISA & FriMi installment plans available at our Colombo desk",
+    ],
+    fiveCs: {
+      culture: "Warm Maldivian island hospitality, Malé harbour life, and tranquil reef rhythms.",
+      cuisine: "Fresh ocean-to-table seafood grills, international buffets, Halal-by-default & vegetarian resort dining.",
+      community: "Trusted Maldivian island resorts and certified marine excursion captains.",
+      content: "Overwater villa sunrise decks, sandbank drone-style horizons, and sunset dolphin pods.",
+      customisation: "Upgrade to Full Board / All-Inclusive dining, floating breakfast, or a scenic seaplane transfer.",
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: "Colombo (CMB) to Malé (MLE) & Speedboat Transfer to Island Stay",
+        location: "Colombo (CMB) → Malé → Island Resort",
+        mealsIncluded: "Per Selected Meal Plan",
+        description:
+          "Take a short 75-minute flight from Colombo to Malé, clear free Visa on Arrival, and glide across turquoise atolls by speedboat to check into your beach room or water villa.",
+        hotel: "Island Resort / Water Villa Upgrade (3 Nights)",
+      },
+      {
+        day: 2,
+        title: "Coral Reef Snorkelling & Turquoise Sandbank Excursion",
+        location: "Coral Reef & Sandbank",
+        mealsIncluded: "Breakfast",
+        description:
+          "Head out by excursion boat to vibrant coral reefs for guided snorkelling, followed by relaxing beach time and photos on a picture-perfect turquoise sandbank.",
+        hotel: "Island Resort / Water Villa Upgrade",
+      },
+      {
+        day: 3,
+        title: "Lagoon Leisure & Sunset Dolphin Cruise",
+        location: "Resort Lagoon & Open Atoll",
+        mealsIncluded: "Breakfast",
+        description:
+          "Enjoy a unhurried morning kayaking, swimming, or relaxing by the lagoon before boarding your late-afternoon sunset dolphin cruise.",
+        hotel: "Island Resort / Water Villa Upgrade",
+      },
+      {
+        day: 4,
+        title: "Speedboat to Malé Airport & Short Flight Home to Colombo",
+        location: "Island Resort → Malé (MLE) → Colombo (CMB)",
+        mealsIncluded: "Breakfast",
+        description:
+          "Enjoy a relaxed morning by the beach before your speedboat transfer back to Velana International Airport for your short flight home to Colombo.",
+        hotel: "Return Flight to Colombo (CMB)",
+      },
+    ],
+    inclusions: [
+      "Return CMB–MLE flights & Velana Airport speedboat transfers",
+      "3 nights beachfront room or upgraded water villa stay",
+      "Listed tours & activities: sandbank trip, coral reef snorkelling & sunset dolphin cruise",
+      "Complimentary IMUGA online arrival declaration assistance",
+    ],
+    exclusions: [
+      "Maldives Green Tax / resort surcharges if not pre-paid in selected tier",
+      "Optional spa treatments, seaplane upgrades & scuba diving gear rentals",
+    ],
+    faqs: [
+      {
+        question: "Do Sri Lankan citizens need a visa for the Maldives?",
+        answer:
+          "No pre-arranged visa is needed—Sri Lankan passport holders receive a free 30-day Visa on Arrival at Malé. Our team assists with your free online IMUGA declaration within 96 hours of travel.",
+      },
+      {
+        question: "Can I book this Maldives getaway on FriMi or credit card installments?",
+        answer:
+          "Yes! AMEX, VISA, and FriMi installment options are available to spread the LKR 288,000+ package cost comfortably.",
+      },
+      {
+        question: "Can you arrange honeymoon perks and special dietary meals?",
+        answer:
+          "Yes—let us know if you're celebrating a honeymoon or anniversary (bed decor, cake, candlelight dinner options) and any Halal or vegetarian dining preferences.",
+      },
+    ],
+    targetKeywords: [
+      "Maldives 4 day package from Sri Lanka",
+      "Maldives water villa package LKR 288000",
+      "Maldives holiday FriMi AMEX installments Colombo",
+    ],
+  },
+  {
+    slug: "singapore-4-day-gardens-marina-bay-escape",
+    name: "Singapore 4-Day Gardens, Marina Bay & Family Thrills",
+    metaTitle:
+      "Singapore 4-Day Tour Package from Colombo | From LKR 288,000 (AMEX/VISA/FriMi) | Tucan Holidays",
+    tagline:
+      "Gardens, Marina Bay & Family Thrills · CMB–SIN Flights, 3★/4★ City Stay & AMEX / VISA / FriMi Splits",
+    destinationSlug: "singapore-tours-from-sri-lanka",
+    destinationName: "Singapore",
+    duration: "4 Days / 3 Nights",
+    startingPriceLkr: "LKR 288,000",
+    numericPriceLkr: 288000,
+    lkrBracket: "250k-400k",
+    depositLkr: "LKR 50,000 pp",
+    rating: 4.9,
+    reviewsCount: 158,
+    hotelCategory: "3★/4★ Central Bugis / Little India City Hotel",
+    boardBasis: "Daily Breakfast",
+    cmbFlightSummary: "Direct Colombo (CMB) – Singapore Changi (SIN)",
+    visaBadge: "Singapore Form 14A e-Visa & SGAC Guidance",
+    trustBadges: [
+      "Flexible Installments: AMEX, VISA & FriMi Available",
+      "Direct CMB–SIN Flights & Central Bugis / Little India Stay",
+      "Guided Marina Bay, Gardens & Sentosa Highlights",
+    ],
+    styles: [
+      "fixed-departure-group-tours",
+      "family-and-kids-holidays",
+      "tailor-made-private-holidays",
+    ],
+    isFeatured: true,
+    heroImage: "/images/hero/singapore.webp",
+    galleryImages: [
+      {
+        url: "/images/hero/singapore.webp",
+        location: "Marina Bay, Singapore",
+        caption: "Marina Bay Sands & Merlion Waterfront",
+        description:
+          "Admire Singapore's iconic Merlion statue facing the soaring Marina Bay Sands skyline and light shows.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop",
+        location: "Gardens by the Bay",
+        caption: "Supertree Grove & Futuristic Flower Domes",
+        description:
+          "Stroll beneath towering illuminated Supertrees and lush climate-controlled botanical conservatories.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1565967511849-76a60a516170?q=80&w=1200&auto=format&fit=crop",
+        location: "Sentosa Island",
+        caption: "Sentosa Island Beaches & Resort Fun",
+        description:
+          "Cross over to Singapore's sunny playground for cable-car views, beaches, and optional Universal Studios thrills.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1508964942454-1a56651d54ac?q=80&w=1200&auto=format&fit=crop",
+        location: "Jewel Changi",
+        caption: "Jewel Changi Rain Vortex Waterfall",
+        description:
+          "Marvel at the world's tallest indoor waterfall framed by lush terraced forest gardens right at Changi.",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1200&auto=format&fit=crop",
+        location: "Orchard & Chinatown",
+        caption: "Orchard Road Malls & Heritage Chinatown",
+        description:
+          "Shop flagship avenues along Orchard Road and explore vibrant lanterns and street stalls in Chinatown.",
+      },
+    ],
+    overview:
+      "Designed for Sri Lankan families, couples, and short-break explorers, this 3-night / 4-day Singapore holiday from Colombo (CMB) starts from LKR 288,000 per person—with AMEX, VISA, and FriMi installment options. Stay centrally near Bugis or Little India and experience Marina Bay Sands, Gardens by the Bay, Sentosa Island, Jewel Changi, and Orchard Road with seamless guided transfers.",
+    highlights: [
+      "Return CMB–SIN flights with Changi Airport & guided sightseeing transfers",
+      "3 nights in a central 3★/4★ Bugis / Little India city hotel with daily breakfast",
+      "Marina Bay Sands, Merlion Park, Gardens by the Bay, Sentosa Island, Jewel Changi & Orchard/Chinatown",
+      "AMEX, VISA & FriMi installment plans available",
+      "Singapore Form 14A e-Visa & SG Arrival Card guidance from our Colombo desk",
+    ],
+    fiveCs: {
+      culture: "Multicultural enclaves from Chinatown and Little India to Kampong Glam's Sultan Mosque.",
+      cuisine: "UNESCO-listed hawker centres, Hainanese chicken rice, plus abundant Halal & South Indian vegetarian picks.",
+      community: "Experienced Singapore licensed guides and MRT-connected central city stays.",
+      content: "Marina Bay twilight panoramas, Gardens by the Bay Supertrees, and Jewel Changi's Rain Vortex.",
+      customisation: "Easily add Universal Studios Singapore, S.E.A. Aquarium, or the Singapore Night Safari.",
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: "CMB–SIN Arrival, Jewel Changi & Guided City Orientation",
+        location: "Colombo (CMB) → Singapore (SIN)",
+        mealsIncluded: "In-flight",
+        description:
+          "Arrive at Singapore Changi Airport, glimpse Jewel's famous indoor waterfall, and transfer to your central 3★/4★ Bugis or Little India hotel followed by an orientation city tour past Merlion Park and Chinatown.",
+        hotel: "3★/4★ Bugis / Little India City Hotel (3 Nights)",
+      },
+      {
+        day: 2,
+        title: "Gardens by the Bay & Marina Bay Waterfront",
+        location: "Marina Bay & Gardens by the Bay",
+        mealsIncluded: "Breakfast",
+        description:
+          "Explore futuristic Gardens by the Bay, stroll along the Marina Bay Sands promenade, and stay for the dazzling evening Spectra water & light show.",
+        hotel: "3★/4★ Bugis / Little India City Hotel",
+      },
+      {
+        day: 3,
+        title: "Sentosa Island Highlights & Orchard Road Shopping",
+        location: "Sentosa Island & Orchard Road",
+        mealsIncluded: "Breakfast",
+        description:
+          "Enjoy a fun-filled day on Sentosa Island (with optional Universal Studios Singapore or Wings of Time add-on) before evening shopping along Orchard Road or Mustafa Centre.",
+        hotel: "3★/4★ Bugis / Little India City Hotel",
+      },
+      {
+        day: 4,
+        title: "Changi Airport Transfer & Return Flight to Colombo (CMB)",
+        location: "Singapore (SIN) → Colombo (CMB)",
+        mealsIncluded: "Breakfast",
+        description:
+          "Check out after breakfast and transfer smoothly to Changi Airport with time for duty-free browsing before your flight home to Colombo.",
+        hotel: "Return Flight to Colombo (CMB)",
+      },
+    ],
+    inclusions: [
+      "Return CMB–SIN flights & all airport/tour transfers",
+      "3 nights 3★/4★ central Bugis / Little India hotel stay with daily breakfast",
+      "Guided city & attraction highlights (Marina Bay, Gardens by the Bay, Sentosa orientation)",
+      "Singapore entry guidance & SG Arrival Card checklist",
+    ],
+    exclusions: [
+      "Optional theme park tickets (Universal Studios Singapore, Night Safari, Flower Dome/Cloud Forest if upgraded)",
+      "Singapore e-Visa (Form 14A) government/agent fee if applicable",
+      "Personal spending, lunches/dinners & travel insurance",
+    ],
+    faqs: [
+      {
+        question: "What are the entry requirements for Sri Lankan passport holders visiting Singapore?",
+        answer:
+          "Sri Lankan ordinary passport holders require a pre-approved Singapore e-Visa (Form 14A, processed in 3–5 working days through authorized channels) plus the free online SG Arrival Card within 3 days before landing—our Colombo desk guides every step.",
+      },
+      {
+        question: "Can I pay using AMEX, VISA, or FriMi installments?",
+        answer:
+          "Yes! Eligible AMEX, VISA, and FriMi installment plans are available for this LKR 288,000 Singapore getaway.",
+      },
+      {
+        question: "Are vegetarian and Halal hawker food options easy to find?",
+        answer:
+          "Yes—staying near Bugis and Little India puts you steps from Kampong Glam's Halal dining hub, Komala Vilas/Little India vegetarian restaurants, and Lau Pa Sat / Maxwell hawker stalls.",
+      },
+    ],
+    targetKeywords: [
+      "Singapore 4 day tour package from Sri Lanka",
+      "Singapore tour package LKR 288000",
+      "Singapore holiday AMEX VISA FriMi Sri Lanka",
+    ],
+  },
 ];
